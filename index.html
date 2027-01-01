@@ -1,72 +1,179 @@
-<!doctype html>
-<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
-<title>CambridgePrep • Number systems</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>CambridgePrep | CS studio</title>
 <style>
-*{box-sizing:border-box}body{background:#f4f5fa;color:#192039;font:16px/1.5 system-ui;margin:auto;max-width:1020px;padding:0 5%}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{padding:26px 0;border-bottom:1px solid #dddfea}strong{font-size:21px;letter-spacing:-1px}i,button{background:#5744de;color:white;border-radius:10px;padding:10px 17px;border:none;font:bold 15px system-ui}i{padding:7px;margin-right:8px}button{cursor:pointer}button:hover{filter:brightness(1.16)}small,p,footer{color:#59627c}h1{font-size:clamp(32px,5vw,52px);letter-spacing:-2px;margin:5px 0}label,b{font-weight:700}main{margin-top:40px}b{font-size:12px;color:#5642d4;letter-spacing:2px}nav{justify-content:start;margin:24px 0 14px}nav button{background:transparent;color:#555e77}nav .on{background:#e5e1ff;color:#4831c2}section{background:white;border:1px solid #e1e4ef;padding:clamp(16px,4vw,36px);border-radius:22px;box-shadow:0 10px 30px #23234a08}h2{margin:0 0 18px}input,select{font:inherit;border:1px solid #c9cede;border-radius:10px;padding:10px;max-width:100%;min-width:0}input{flex:1;width:145px}#bits{display:grid;grid-template-columns:repeat(8,1fr);gap:1%;background:#192039;padding:24px 3%;border-radius:15px;margin:18px 0}#bits button{padding:0;background:none;color:#bcc6e7;font:13px monospace}em{display:block;background:#313b59;border-radius:7px;padding:14px 0;margin-top:8px;color:white;font:bold 24px monospace}[aria-pressed=true] em{background:#75eac6;color:#172238}output{font:bold 24px monospace;display:block}footer{font-size:13px;margin:26px 0}a{color:#5340cf}
+*{box-sizing:border-box}body{margin:auto;padding:0 5%;max-width:1160px;background:#0a1018;color:#f1f6fb;font:16px/1.55 system-ui;color-scheme:dark}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding:24px 0;border-bottom:1px solid #253242}strong{font-size:21px;letter-spacing:-1px}i{font: bold 18px monospace;background:#a0efcb;color:#091d21;padding:6px;border-radius:9px;margin-right:8px}nav{padding:20px 0;gap:4px}button,select,input,textarea{border:1px solid #344354;background:#182432;color:inherit;border-radius:10px;padding:11px 15px;font:inherit;max-width:100%}button{font-size:14px;font-weight:650;cursor:pointer}nav button{background:none;color:#afbed0;border-color:transparent}button:hover{border-color:#93e4c6}button:disabled{opacity:.6;cursor:default}.primary,[aria-pressed=true]{color:#09251f;background:#9ff2cb}nav [aria-pressed=true]{color:#9ff2cb;background:#173430}article,.hero{border:1px solid #283749;border-radius:20px;background:#111c29;padding:clamp(17px,3vw,32px);margin-bottom:18px;min-width:0}.hero{background:radial-gradient(circle at 90% 10%,#303764,transparent 52%),#162334;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}h1,h2{line-height:1.2;letter-spacing:-.04em;margin:8px 0 16px}h1{font-size:clamp(32px,5vw,50px)}small,p,footer{color:#b0bfd1}b{font-size:12px;letter-spacing:1.7px;text-transform:uppercase;color:#98efcd}a{color:#adbbff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:16px}.grid button{text-align:left;display:grid;gap:9px;padding:22px;background:#121d2b;font-size:19px}.grid small{font-weight:400;font-size:15px}.grid b{font:22px monospace;color:#adbaff}.ring{width:144px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#9ff2cb var(--fill),#515e80 0)}.ring div{width:122px;aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;background:#18243a}.ring strong{font-size:32px}footer{padding:25px 0;font-size:13px}progress{accent-color:#99edcb;width:100%;height:10px}#bits{display:grid;grid-template-columns:repeat(8,1fr);gap:1%;margin:24px 0}#bits button{padding:10px 0;font:14px monospace}em{display:block;font:26px monospace;margin-top:10px}output,textarea,pre{font:18px/1.6 monospace;color:#a2f1d4}output,pre{display:block;white-space:pre-wrap;overflow-wrap:anywhere}textarea,pre{width:100%;background:#080f18;padding:16px;border-radius:12px;font-size:15px}table{border-collapse:collapse;width:100%;text-align:center}td,th{padding:8px;border-bottom:1px solid #334151}tr.active{background:#1b413b;color:#a0efcb}svg{width:100%;max-width:450px;display:block;margin:auto}.choices button{display:block;margin:9px 0;width:100%;text-align:left}input{width:160px}#feedback{color:#a6edcf}label{display:block}
 </style>
-<header><strong><i>&lt;/&gt;</i>CambridgePrep</strong><small id=score></small></header>
-<main><b>COMPUTER SCIENCE &nbsp; / &nbsp; 01</b><h1>Number systems</h1>
-IGCSE 0478 &nbsp; · &nbsp; A Level 9618
-<nav><button class=on>Bit lab</button><button>Practice</button><button>Progress</button></nav>
-<section><div class=row><h2>Build a byte</h2><label>Denary <input id=num type=number min=0 max=255 value=42></label></div>
-<p>Flip a bit to add or remove its place value.</p><div id=bits></div>
-<div class=row><div>Binary<output id=bin></output></div><div>Hexadecimal<output id=hex></output></div></div>
-<p id=sum aria-live=polite></p></section>
-<section hidden><b>QUICK DRILL</b><h2 id=q></h2><form class=row><input aria-label="Your answer" id=ans required placeholder="Your answer" autocomplete=off><button id=check>Check answer</button></form><p id=result role=status></p></section>
-<section hidden><h2>Practice history</h2><div id=historyList></div><p id=note>Scores stay in this browser.</p></section>
-</main><footer>Independent study tool · No affiliation with Cambridge International · <a href="https://github.com/zk-1x/CambridgePrep">View source ↗</a></footer>
+<header><strong><i>&lt;/&gt;</i>CambridgePrep</strong><small>IGCSE 0478 &nbsp; / &nbsp; A Level 9618</small></header>
+<nav></nav>
+<main>
+<section>
+<div class=hero><div><b>Computer science • Revision studio</b><h1>Ready to practise?</h1><p id=tip></p><button class=primary onclick="go(4)">Start practice →</button></div><div class=ring><div><strong id=rate>—</strong><small>Accuracy</small></div></div></div>
+<h2>Study tools</h2><div class=grid>
+<button onclick="go(1)"><b>01 10</b>Number systems ↗<small>Flip bits and convert a byte.</small></button>
+<button onclick="go(2)"><b>A ⊕ B</b>Logic gates ↗<small>Test inputs against a truth table.</small></button>
+<button onclick="go(3)"><b>&gt;_</b>Pseudocode ↗<small>Run a loop and trace variables.</small></button></div>
+<h2 style="margin-top:30px">Your progress</h2><article id=stats></article></section>
+<section hidden><article><b>Lab 01 • Unsigned integers</b><h1>Build a byte</h1>
+<div class=row><label>Input base<br><select id=base><option value=10>Denary</option><option value=2>Binary</option><option value=16>Hexadecimal</option></select></label><label>Value<br><input id=value value=42></label></div><p id=hint></p>
+<div id=bits></div><div class=grid id=converted></div><p id=sum></p></article></section>
+<section hidden><article><b>Lab 02 • Boolean logic</b><h1>Logic gates</h1>
+<div class=row><select aria-label="Gate" id=gate></select><button id=A></button><button id=B></button></div>
+<div class=grid><div id=circuit></div><table id=truth></table></div><p id=rule></p></article></section>
+<section hidden><article><b>Lab 03 • Integer programs</b><h1>Pseudocode runner</h1>
+<p>Edit the example, then run it to see each assignment. Use one statement per line.</p>
+<textarea spellcheck=false id=code rows=9 aria-label="Pseudocode">DECLARE Total : INTEGER
+DECLARE I : INTEGER
+Total ← 0
+FOR I ← 1 TO 5
+    Total ← Total + I
+NEXT I
+OUTPUT Total</textarea>
+<div class=row><button class=primary onclick="run()">Run program ▶</button><button onclick="$('code').value=$('code').defaultValue;run()">Restore example</button></div>
+<p>Output</p><pre id=out role=status></pre><details open><summary>Variable trace</summary><pre id=trace></pre></details>
+<small>Learning subset only. INTEGER declarations, ← or &lt;-, OUTPUT, ascending FOR … TO … NEXT loops and arithmetic with +, − (type -), * and parentheses. Use whole numbers. Limits apply to long programs.</small></article></section>
+<section hidden><article><b>Original exam-style drills • 1 mark</b><h1>Practice</h1>
+<label>Topic <select id=topic><option>Mixed</option><option>Number systems</option><option>Logic gates</option><option>Pseudocode</option></select></label>
+<pre id=question></pre><div class=choices id=choices></div><p id=feedback role=status></p><button class=primary id=next hidden>Next question →</button></article></section>
+</main><footer>Independent student project · Unaffiliated with Cambridge International · <a href="https://github.com/zk-1x/CambridgePrep">GitHub</a></footer>
 <script>
-const $=id=>document.getElementById(id), weights=[128,64,32,16,8,4,2,1]
-const binary=n=>n.toString(2).padStart(8,'0'), hex=n=>n.toString(16).toUpperCase().padStart(2,'0')
-function draw(n){
- $('bits').querySelectorAll('button').forEach((btn,i)=>{
- let on=!!(n&weights[i])
- btn.setAttribute('aria-pressed',on)
- btn.innerHTML=weights[i]+'<em>'+Number(on)+'</em>'
+const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)]
+const labels=['Dashboard','Number systems','Logic gates','Pseudocode','Practice']
+labels.forEach((label,i)=>{let button=document.createElement('button');button.textContent=label;button.onclick=()=>go(i);document.querySelector('nav').append(button)})
+function go(i){
+ all('section').forEach((s,j)=>s.hidden=i!==j)
+ all('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ if(!i) dashboard()
+ window.scrollTo(0,0)
+}
+let scores=[[0,0],[0,0],[0,0]],saved=true
+try{
+ let old=JSON.parse(localStorage.cpStats||'[]')
+ if(old.length===3)scores[0]=old.reduce(([a,b],[x,y])=>[a+x,b+y],[0,0])
+ scores=JSON.parse(localStorage.cpV1||'null')||scores
+}catch{saved=false}
+function dashboard(){
+ let [r,n]=scores.reduce(([a,b],[x,y])=>[a+x,b+y],[0,0]),pct=n?Math.round(r/n*100):0
+ $('rate').textContent=n?pct+'%':'—'
+ document.querySelector('.ring').style.setProperty('--fill',pct+'%')
+ $('tip').textContent=n?r+' correct across '+n+' attempts.':'Try a mixed question or explore a lab below.'
+ $('stats').innerHTML=scores.map(([a,b],i)=>labels[i+1]+' · '+a+' / '+b+' correct<progress aria-label="'+labels[i+1]+'" max="'+(b||1)+'" value="'+a+'"></progress><br>').join('')+'<small>'+(saved?'Scores stay in this browser.':'Storage unavailable. Scores last until reload.')+'</small>'
+}
+let byte=42
+const fmt=(x,b)=>x.toString(b).toUpperCase().padStart(b===2?8:b===16?2:1,'0')
+function draw(sync=true){
+ if(sync)$('value').value=fmt(byte,+$('base').value)
+ $('hint').textContent='Flip a bit to add or remove its place value.'
+ all('#bits button').forEach((el,i)=>{let w=128>>i;el.innerHTML=w+'<em>'+Number(!!(byte&w))+'</em>';el.setAttribute('aria-pressed',!!(byte&w))})
+ $('converted').innerHTML=[2,10,16].map((b,i)=>'<div>'+['Binary','Denary','Hexadecimal'][i]+'<output>'+fmt(byte,b)+'</output></div>').join('')
+ $('sum').textContent=([128,64,32,16,8,4,2,1].filter(w=>w&byte).join(' + ')||0)+' = '+byte
+}
+for(let i=0;i<8;i++){let el=document.createElement('button');el.onclick=()=>{byte^=128>>i;draw()};$('bits').append(el)}
+$('base').onchange=()=>draw()
+$('value').oninput=()=>{
+ let s=$('value').value.trim(),b=+$('base').value
+ if(!({2:/^[01]{1,8}$/,10:/^\d{1,3}$/,16:/^[\da-f]{1,2}$/i})[b].test(s)||parseInt(s,b)>255){$('hint').textContent='Enter 0–255 in the selected base. Showing the last valid byte.';return}
+ byte=parseInt(s,b);draw(false)
+}
+const gates={AND:(a,b)=>a&b,OR:(a,b)=>a|b,XOR:(a,b)=>a^b,NAND:(a,b)=>1-(a&b),NOR:(a,b)=>1-(a|b),NOT:a=>1-a}
+let A=1,B=0
+$('gate').innerHTML=Object.keys(gates).map(g=>'<option>'+g+'</option>').join('')
+function logic(){
+ let g=$('gate').value,one=g==='NOT',f=gates[g],y=f(A,B)
+ $('B').hidden=one
+ for(let [id,v] of [['A',A],['B',B]]){$(id).textContent=id+' = '+v;$(id).setAttribute('aria-pressed',!!v)}
+ $('truth').innerHTML='<tr><th>A</th>'+(one?'':'<th>B</th>')+'<th>Y</th></tr>'+(one?[0,2]:[0,1,2,3]).map(i=>{
+ let a=i>>1,b=i%2
+ return '<tr class="'+(a===A&&(one||b===B)?'active':'')+'"><td>'+a+'</td>'+(one?'':'<td>'+b+'</td>')+'<td>'+f(a,b)+'</td></tr>'
+ }).join('')
+ let wire=(x,h,v,t)=>'<path d="M'+x+' '+h+'h70" stroke="'+(v?'#9ff2cb':'#657893')+'" stroke-width="4"/><text x="'+(x+35)+'" y="'+(h-10)+'">'+t+'='+v+'</text>'
+ $('circuit').innerHTML='<svg viewBox="0 0 310 170" fill="white" text-anchor="middle" font-family="monospace">'+wire(20,one?85:55,A,'A')+(one?'':wire(20,115,B,'B'))+wire(220,85,y,'Y')+'<rect x="90" y="25" width="130" height="120" rx="20" fill="#303959"/><text x="155" y="93" font-size="24">'+g+'</text></svg>'
+ $('rule').textContent='Y is 1 when '+({AND:'both inputs are 1',OR:'at least one input is 1',XOR:'the inputs differ',NAND:'at least one input is 0',NOR:'both inputs are 0',NOT:'A is 0'})[g]+'.'
+}
+$('A').onclick=()=>{A^=1;logic()};$('B').onclick=()=>{B^=1;logic()};$('gate').onchange=logic
+// Parse integer expressions without executing user-supplied JavaScript.
+function simulate(src){
+ let line=1,steps=0,vars=Object.create(null),trace=[],output=[],stack=[],jump={}
+ function fail(msg){throw Error('Line '+line+' • '+msg)}
+ if(src.length>8000)fail('Program exceeds 8,000 characters.')
+ let lines=src.toUpperCase().replaceAll('<-','←').split('\n').map(s=>s.split('//')[0].trim())
+ function safe(n){if(!Number.isSafeInteger(n))fail('Integer too large.');return n}
+ function expr(s){
+ let tokens=s.match(/[A-Z]\w*|\d+|\S/g)||[],p=0
+ if(tokens.length>120)fail('Shorten this expression.')
+ function atom(){
+ let t=tokens[p++]
+ if(t==='-')return -atom()
+ if(t==='('){let n=add();if(tokens[p++]!==')')fail('Expected )');return n}
+ if(t&&/^\d+$/.test(t))return safe(Number(t))
+ if(t&&Number.isInteger(vars[t]))return vars[t]
+ fail('Expected a number or assigned variable near '+(t||'end of expression'))
+ }
+ function mul(){let n=atom();while(tokens[p]==='*'){p++;n=safe(n*atom())}return n}
+ function add(){let n=mul();while(['+','-'].includes(tokens[p])){let op=tokens[p++];n=safe(n+(op==='+'?1:-1)*mul())}return n}
+ let n=add();if(p!==tokens.length)fail('Unexpected '+tokens[p]);return n
+ }
+ lines.forEach((s,i)=>{
+ line=i+1
+ let m=s.match(/^FOR +([A-Z]\w*) *← *(.+?) +TO +(.+)$/)
+ if(m)stack.push([i,m[1]])
+ else if(/^NEXT\b/.test(s)){let start=stack.pop();if(!start||s.replace(/ +/g,' ')!=='NEXT '+start[1])fail('Check matching FOR and NEXT names.');jump[start[0]]=i}
  })
- $('bin').value=binary(n)
- $('hex').value=hex(n)
- $('sum').textContent=(weights.filter(w=>w&n).join(' + ')||'0')+' = '+n
+ if(stack.length){line=stack.pop()[0]+1;fail('Missing NEXT.')}
+ function set(k,n){vars[k]=n;trace.push(line+'   '+k+' ← '+n)}
+ for(let pc=0;pc<lines.length;pc++){
+ line=pc+1;if(++steps>2000)fail('Stopped after 2,000 steps.')
+ let s=lines[pc],m
+ if(!s)continue
+ if(m=s.match(/^DECLARE +([A-Z]\w*) *: *INTEGER$/))vars[m[1]]=null
+ else if(m=s.match(/^OUTPUT +(.+)$/))output.push(expr(m[1]))
+ else if(m=s.match(/^([A-Z]\w*) *← *(.+)$/))set(m[1],expr(m[2]))
+ else if(m=s.match(/^FOR +([A-Z]\w*) *← *(.+?) +TO +(.+)$/)){
+ let k=m[1],n=expr(m[2]),end=expr(m[3])
+ if(n>end){pc=jump[pc];continue}
+ stack.push({pc,k,n,end});set(k,n)
+ }else if(/^NEXT\b/.test(s)){
+ let loop=stack.at(-1)
+ if(loop.n<loop.end){set(loop.k,++loop.n);pc=loop.pc}else stack.pop()
+ }else fail('Unsupported statement. Try X ← 3 or OUTPUT X.')
+ }
+ return {output,trace}
 }
-weights.forEach(w=>{
- let btn=document.createElement('button')
- btn.onclick=()=>{ $('num').value=Number($('num').value)^w;draw(+$('num').value);$('num').setCustomValidity('') }
- $('bits').append(btn)
-})
-$('num').required=true
-$('num').oninput=e=>{if(e.target.reportValidity())draw(+e.target.value)}
-$('num').onblur=e=>{if(!e.target.validity.valid)e.target.value=parseInt($('bin').value,2)}
-draw(42)
-const names=['binary','denary','hexadecimal'], formats=[binary,String,hex]
-let stats=[[0,0],[0,0],[0,0]],target,source,n,marked=false
-try{stats=JSON.parse(localStorage.cpStats)||stats}catch{}
-function refresh(){
- let [right,total]=stats.reduce(([a,b],[c,d])=>[a+c,b+d],[0,0])
- $('score').textContent=right+' / '+total+' correct'
- $('historyList').innerHTML=stats.map(([a,b],i)=>'<p>Convert to '+names[i]+' · '+a+' / '+b+' correct</p>').join('')
+function run(){
+ try{let r=simulate($('code').value);$('out').textContent=r.output.join('\n')||'No OUTPUT statement ran.';$('trace').textContent=r.trace.join('\n')||'No assignments.'}
+ catch(e){$('out').textContent=e.message;$('trace').textContent=''}
 }
-function question(){
- target=Math.floor(Math.random()*3);source=(target+1+Math.floor(Math.random()*2))%3
- n=1+Math.floor(Math.random()*255)
- $('q').textContent='Convert '+formats[source](n)+' from '+names[source]+' to '+names[target]+'.'
- $('ans').disabled=false;$('ans').value='';$('result').textContent='';$('check').textContent='Check answer';marked=false
+const rand=n=>Math.floor(Math.random()*n)
+function drill(t){
+ let a=rand(2),b=rand(2),x=rand(254)+1
+ if(t===0){
+ let bases=[2,10,16],from=bases.splice(rand(3),1)[0],to=bases[rand(2)],name={2:'binary',10:'denary',16:'hexadecimal'}
+ let options=[x,x^1,x^8,x^16].map(n=>fmt(n,to))
+ return ['Convert '+fmt(x,from)+' from '+name[from]+' to '+name[to]+'.',options,'Place values: '+[128,64,32,16,8,4,2,1].filter(w=>x&w).join(' + ')+' = '+x+' denary. Hex: '+Math.floor(x/16)+' × 16 + '+x%16+' = '+x+'.']
+ }
+ if(t===1){
+ let g=Object.keys(gates)[rand(6)],v=gates[g](a,b),invert=rand(2)
+ let s=g==='NOT'?'NOT '+a:a+' '+g+' '+b
+ return ['Find Y.\nY = '+(invert?'NOT ('+s+')':s),[String(v^invert),String(1-(v^invert))],s+' gives '+v+'. '+({AND:'Both inputs must be 1.',OR:'One or both inputs must be 1.',XOR:'Different inputs give 1.',NOT:'NOT flips the bit.',NAND:'Invert AND.',NOR:'Invert OR.'})[g]+(invert?' The outer NOT flips '+v+' to '+(1-v)+'.':'')]
+ }
+ let n=rand(6)+2,start=rand(10),step=rand(5)+1,r=start+n*step
+ return ['What is printed?\nX ← '+start+'\nFOR I ← 1 TO '+n+'\n    X ← X + '+step+'\nNEXT I\nOUTPUT X',[r,r-step,r+step,r+step*2].map(String),'The loop runs '+n+' times, including both endpoints. '+start+' + '+n+' × '+step+' = '+r+'.']
 }
-document.querySelector('form').onsubmit=e=>{
- e.preventDefault()
- if(marked){question();$('ans').focus();return}
- let value=$('ans').value.trim().toUpperCase()
- if(![/^[01]{1,8}$/, /^[0-9]{1,3}$/, /^[0-9A-F]{1,2}$/][target].test(value)){
- $('result').textContent=['Use 1–8 binary digits.','Use 1–3 decimal digits.','Use 1–2 hex digits (0–9 or A–F).'][target];return}
- let ok=parseInt(value,[2,10,16][target])===n
- stats[target][0]+=Number(ok);stats[target][1]++
- try{localStorage.cpStats=JSON.stringify(stats)}catch{$('note').textContent='Storage unavailable. Scores last until you reload.'}
- refresh()
- $('result').textContent=(ok?'Correct! ':'Answer: '+formats[target](n)+'. ')+'Active bits: '+weights.filter(w=>n&w).join(' + ')+' = '+n+' in denary. Hex: '+Math.floor(n/16)+' × 16 + '+n%16+' → '+hex(n)+'.'
- marked=true;$('ans').disabled=true;$('check').textContent='Next question';$('check').focus()
+function ask(){
+ let t=$('topic').selectedIndex-1;if(t<0)t=rand(3)
+ let [q,options,reason]=drill(t),answer=options[0],done=false
+ $('question').textContent=q;$('choices').replaceChildren();$('feedback').textContent='';$('next').hidden=true
+ while(options.length){
+ let v=options.splice(rand(options.length),1)[0],btn=document.createElement('button')
+ btn.textContent=v;btn.onclick=()=>{
+ if(done)return;done=true
+ let ok=v===answer;scores[t][0]+=Number(ok);scores[t][1]++
+ try{localStorage.cpV1=JSON.stringify(scores)}catch{saved=false}
+ all('#choices button').forEach(el=>{el.disabled=true;if(el.textContent===answer)el.classList.add('primary')})
+ $('feedback').textContent=(ok?'Correct! ':'You chose '+v+'. Answer: '+answer+'. ')+reason
+ $('next').hidden=false
+ };$('choices').append(btn)
+ }
 }
-refresh();question()
-document.querySelectorAll('nav button').forEach((btn,i)=>btn.onclick=()=>{
- document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!==j)
- document.querySelector('nav .on').classList.remove('on');btn.classList.add('on')
-})
+$('topic').onchange=ask;$('next').onclick=ask
+draw();logic();run();ask();go(0)
 </script></html>
