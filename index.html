@@ -1,147 +1,107 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
-<title>CambridgePrep | CS studio</title>
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CambridgePrep · Computer science</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;padding:0 5%;max-width:1160px;background:#0a1018;color:#f1f6fb;font:16px/1.55 system-ui;color-scheme:dark}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding:24px 0;border-bottom:1px solid #253242}strong{font-size:21px;letter-spacing:-1px}i{font: bold 18px monospace;background:#a0efcb;color:#091d21;padding:6px;border-radius:9px;margin-right:8px}nav{padding:20px 0;gap:4px}button,select,input,textarea{border:1px solid #344354;background:#182432;color:inherit;border-radius:10px;padding:11px 15px;font:inherit;max-width:100%}button{font-size:14px;font-weight:650;cursor:pointer}nav button{background:none;color:#afbed0;border-color:transparent}button:hover{border-color:#93e4c6}button:disabled{opacity:.6;cursor:default}.primary,[aria-pressed=true]{color:#09251f;background:#9ff2cb}nav [aria-pressed=true]{color:#9ff2cb;background:#173430}article,.hero{border:1px solid #283749;border-radius:20px;background:#111c29;padding:clamp(17px,3vw,32px);margin-bottom:18px;min-width:0}.hero{background:radial-gradient(circle at 90% 10%,#303764,transparent 52%),#162334;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}h1,h2{line-height:1.2;letter-spacing:-.04em;margin:8px 0 16px}h1{font-size:clamp(32px,5vw,50px)}small,p,footer{color:#b0bfd1}b{font-size:12px;letter-spacing:1.7px;text-transform:uppercase;color:#98efcd}a{color:#adbbff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:16px}.grid button{text-align:left;display:grid;gap:9px;padding:22px;background:#121d2b;font-size:19px}.grid small{font-weight:400;font-size:15px}.grid b{font:22px monospace;color:#adbaff}.ring{width:144px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#9ff2cb var(--fill),#515e80 0)}.ring div{width:122px;aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;background:#18243a}.ring strong{font-size:32px}footer{padding:25px 0;font-size:13px}progress{accent-color:#99edcb;width:100%;height:10px}#bits{display:grid;grid-template-columns:repeat(8,1fr);gap:1%;margin:24px 0}#bits button{padding:10px 0;font:14px monospace}em{display:block;font:26px monospace;margin-top:10px}output,textarea,pre{font:18px/1.6 monospace;color:#a2f1d4}output,pre{display:block;white-space:pre-wrap;overflow-wrap:anywhere}textarea,pre{width:100%;background:#080f18;padding:16px;border-radius:12px;font-size:15px}table{border-collapse:collapse;width:100%;text-align:center}td,th{padding:8px;border-bottom:1px solid #334151}tr.active{background:#1b413b;color:#a0efcb}svg{width:100%;max-width:450px;display:block;margin:auto}.choices button{display:block;margin:9px 0;width:100%;text-align:left}input{width:160px}#feedback{color:#a6edcf}label{display:block}
-</style>
-<header><strong><i>&lt;/&gt;</i>CambridgePrep</strong><small>IGCSE 0478 &nbsp; / &nbsp; A Level 9618</small></header>
-<nav></nav>
-<main>
-<section>
-<div class=hero><div><b>Computer science • Revision studio</b><h1>Ready to practise?</h1><p id=tip></p><button class=primary onclick="go(4)">Start practice →</button></div><div class=ring><div><strong id=rate>—</strong><small>Accuracy</small></div></div></div>
-<h2>Study tools</h2><div class=grid>
-<button onclick="go(1)"><b>01 10</b>Number systems ↗<small>Flip bits and convert a byte.</small></button>
-<button onclick="go(2)"><b>A ⊕ B</b>Logic gates ↗<small>Test inputs against a truth table.</small></button>
-<button onclick="go(3)"><b>&gt;_</b>Pseudocode ↗<small>Run a loop and trace variables.</small></button></div>
-<h2 style="margin-top:30px">Your progress</h2><article id=stats></article></section>
-<section hidden><article><b>Lab 01 • Unsigned integers</b><h1>Build a byte</h1>
-<div class=row><label>Input base<br><select id=base><option value=10>Denary</option><option value=2>Binary</option><option value=16>Hexadecimal</option></select></label><label>Value<br><input id=value value=42></label></div><p id=hint></p>
-<div id=bits></div><div class=grid id=converted></div><p id=sum></p></article></section>
-<section hidden><article><b>Lab 02 • Boolean logic</b><h1>Logic gates</h1>
-<div class=row><select aria-label="Gate" id=gate></select><button id=A></button><button id=B></button></div>
-<div class=grid><div id=circuit></div><table id=truth></table></div><p id=rule></p></article></section>
-<section hidden><article><b>Lab 03 • Integer programs</b><h1>Pseudocode runner</h1>
-<p>Edit the example, then run it to see each assignment. Use one statement per line.</p>
-<textarea spellcheck=false id=code rows=9 aria-label="Pseudocode">DECLARE Total : INTEGER
-DECLARE I : INTEGER
-Total ← 0
-FOR I ← 1 TO 5
-    Total ← Total + I
-NEXT I
-OUTPUT Total</textarea>
-<div class=row><button class=primary onclick="run()">Run program ▶</button><button onclick="$('code').value=$('code').defaultValue;run()">Restore example</button></div>
-<p>Output</p><pre id=out role=status></pre><details open><summary>Variable trace</summary><pre id=trace></pre></details>
-<small>Learning subset only. INTEGER declarations, ← or &lt;-, OUTPUT, ascending FOR … TO … NEXT loops and arithmetic with +, − (type -), * and parentheses. Use whole numbers. Limits apply to long programs.</small></article></section>
-<section hidden><article><b>Original exam-style drills • 1 mark</b><h1>Practice</h1>
-<label>Topic <select id=topic><option>Mixed</option><option>Number systems</option><option>Logic gates</option><option>Pseudocode</option></select></label>
-<pre id=question></pre><div class=choices id=choices></div><p id=feedback role=status></p><button class=primary id=next hidden>Next question →</button></article></section>
-</main><footer>Independent student project · Unaffiliated with Cambridge International · <a href="https://github.com/zk-1x/CambridgePrep">GitHub</a></footer>
+*{box-sizing:border-box}body{margin:0;background:#0c1019;color:#f1f4ff;font:15px/1.55 system-ui,sans-serif;color-scheme:dark;--mint:#74efca;--dim:#a3afc7;--edge:#283144;--panel:#151c2a;--violet:#b6a6ff}
+aside{background:#101622;border-right:1px solid var(--edge);padding:27px 17px;position:fixed;inset:0 auto 0 0;width:222px;overflow:auto}
+.logo{display:flex;align-items:center;gap:9px;font-size:20px;letter-spacing:-.9px;font-weight:780;margin:0 6px 35px}.logo i{font:bold 16px monospace;letter-spacing:-1px;padding:9px 6px;background:var(--mint);color:#112333;border-radius:10px}
+main{margin-left:222px;padding:0 4% 40px}#page,header,footer{max-width:1150px;margin:auto}header,.row,.between{display:flex;flex-wrap:wrap;align-items:center;gap:10px}header,.between{justify-content:space-between}header{min-height:80px;border-bottom:1px solid var(--edge);margin-bottom:28px}
+button,select,input,textarea{font:inherit;color:inherit;background:#101723;border:1px solid #344057;padding:10px 13px;border-radius:10px;max-width:100%;min-width:0}
+button{font-size:14px;font-weight:620;cursor:pointer;background:#202a3d;display:inline-flex;gap:9px;align-items:center;justify-content:center;transition:background .15s,border .15s}
+button:hover{border-color:var(--mint);background:#25364a}button:disabled{cursor:default;opacity:.7}button:focus-visible,a:focus-visible{outline:3px solid #ffcc80}
+.primary,.primary:hover,.on,.on:hover{background:var(--mint);color:#092727;border-color:transparent}.primary{padding:12px 20px}.primary:hover{background:#a1ffe1}
+nav button{background:none;color:#acbad0;border-color:transparent;width:100%;justify-content:start;margin-bottom:4px;gap:13px;padding:10px}nav .active,.tag{background:#173435;color:var(--mint)}nav b{display:block;margin:22px 11px 10px;color:#8998b6}svg{vertical-align:middle}b,.over{font-size:11px;text-transform:uppercase;letter-spacing:1.45px;font-weight:720;color:var(--mint)}.tag{padding:6px 12px;border-radius:20px;font-weight:650;font-size:13px}
+h1,h2,h3{letter-spacing:-.035em;margin:0 0 12px;line-height:1.2}h1{font-size:clamp(29px,3.4vw,45px)}h2{font-size:22px;margin:26px 0 16px}h3{font-size:18px}small,footer,p,.muted{color:var(--dim)}small,footer{font-size:13px}p{margin:7px 0 18px}a{color:var(--mint)}footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--edge)}
+article,.hero,.tile{border:1px solid var(--edge);border-radius:18px;background:var(--panel);padding:23px;min-width:0;margin:15px 0}
+article h2:first-child{margin-top:0}.hero{position:relative;overflow:hidden;padding:34px;background:linear-gradient(115deg,#18283d,#22264d 65%,#353071);border-color:#414671}.hero h1{margin:14px 0 10px}.hero p{color:#c3cee7;max-width:440px}.hero>div{position:relative;z-index:1;max-width:63%}.art{position:absolute;right:0;top:0;height:100%;width:42%}
+.grid,.split,.trio{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.trio{grid-template-columns:repeat(3,minmax(0,1fr))}.grid>*,.split>*,.trio>*{min-width:0;margin:0}
+.tile{display:flex;flex-direction:column;align-items:stretch;text-align:left;font-size:17px;gap:10px;padding:20px;justify-content:start}.tile small{font-weight:400}.icon{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#212f47;color:#92c7ff}.tile:nth-child(2) .icon{background:#322b51;color:#c2aaff}.tile:nth-child(3) .icon{background:#173837;color:var(--mint)}.num{font-size:30px;font-weight:700;letter-spacing:-1px}
+.track{height:7px;background:#293449;border-radius:6px;margin:10px 0 16px;overflow:hidden}.track div{background:var(--mint);height:100%;border-radius:6px}.week{display:flex;justify-content:space-between;text-align:center;margin:18px 0}.dot{background:#222d42;border-radius:50%;width:28px;line-height:28px;margin:6px auto}.dot.hit,.ok{background:#163f39!important;color:#95ffdd!important}.bad{color:#ffc2b9!important;background:#492937!important}.line{padding:13px 0;border-bottom:1px solid var(--edge)}.line:last-child{border:none}
+pre,textarea,code{font:15px/1.65 ui-monospace,Consolas,monospace}pre,textarea{background:#0b111d;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:12px;padding:16px;color:#b5fce4;width:100%;tab-size:2}textarea{resize:vertical}label{display:block;color:var(--dim);font-size:14px}label input,label select{display:block;margin-top:6px;color:white}button.choice{width:100%;text-align:left;justify-content:start;margin:6px 0;white-space:pre-wrap}.choice span{color:var(--violet)}.flash{width:100%;min-height:240px;flex-direction:column;font-size:22px;padding:28px;background:linear-gradient(140deg,#21354d,#282644);margin:20px 0}.bits{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:16px 0}.bits button{padding:12px 0;flex-direction:column;font:14px monospace}.bits strong{font-size:23px}table{border-collapse:collapse;width:100%;text-align:center}td,th{padding:8px;border-bottom:1px solid var(--edge)}.scroll{overflow:auto}.board{background:radial-gradient(#334057 1px,transparent 1px) 0 0/17px 17px,#0d1320;border-radius:12px;padding:16px;margin:12px 0}.board select{padding:7px}.board .row{margin-bottom:10px}.wire{color:var(--mint);font-family:monospace}.clock{font:22px monospace;color:#ffd39b}summary{cursor:pointer;padding:10px 0}#alert{color:#ffcf93}#menu{display:none}
+@media(max-width:1020px){aside{width:195px;padding:22px 9px}main{margin-left:195px;padding:0 3% 28px}.logo{font-size:17px}.split{grid-template-columns:1fr}.trio{gap:9px}.tile{padding:15px}.hero{padding:24px}}
+@media(max-width:800px){aside{display:none;position:static;width:auto;border:none;padding:10px 4%}aside.open{display:block}aside .logo{display:none}nav{display:grid;grid-template-columns:1fr 1fr}nav b{grid-column:1/-1;margin:8px}#menu{display:inline-flex}main{margin:0;padding:0 4% 24px}header{min-height:68px;margin-bottom:18px}.brand{display:none}article{padding:17px}.hero>div{max-width:75%}.art{right:-6%;width:37%}.num{font-size:24px}}
+@media(max-width:590px){.trio,.grid{grid-template-columns:1fr}.hero>div{max-width:none}.art{width:124px;height:108px;top:auto;bottom:-5px;right:0}.hero{padding:20px}.hero p{margin-right:30px}.tile{gap:6px}.bits{gap:3px}.bits button{font-size:12px}.row{gap:7px}header{gap:5px}header .tag{padding:5px 8px;font-size:12px}header select{font-size:12px;padding:8px}.flash{font-size:18px}.board{padding:9px}.board select{max-width:106px}button{padding:10px}.grid article{margin:0}}
+</style></head><body>
+<aside id="side"><div class="logo"><i>&lt;/&gt;</i>CambridgePrep</div><nav></nav></aside>
+<main><header><button id="menu" onclick="$('side').classList.toggle('open')">☰ Menu</button><strong class="brand" id="crumb"></strong><div class="row"><select aria-label="Course" id="course" onchange="changeCourse()"><option value="0">IGCSE · 0478</option><option value="1">A Level · 9618</option></select><span class="tag" id="xp"></span></div></header>
+<div id="alert" role="status"></div><div id="page"></div>
+<footer class="between"><span>CambridgePrep 2.0 · Independent revision project</span><a href="https://github.com/zk-1x/CambridgePrep">Source on GitHub ↗</a></footer></main>
 <script>
-const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)]
-const labels=['Dashboard','Number systems','Logic gates','Pseudocode','Practice']
-labels.forEach((label,i)=>{let button=document.createElement('button');button.textContent=label;button.onclick=()=>go(i);document.querySelector('nav').append(button)})
-function go(i){
- all('section').forEach((s,j)=>s.hidden=i!==j)
- all('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
- if(!i) dashboard()
- window.scrollTo(0,0)
-}
-let scores=[[0,0],[0,0],[0,0]],saved=true
-try{
- let old=JSON.parse(localStorage.cpStats||'[]')
- if(old.length===3)scores[0]=old.reduce(([a,b],[x,y])=>[a+x,b+y],[0,0])
- scores=JSON.parse(localStorage.cpV1||'null')||scores
-}catch{saved=false}
-function dashboard(){
- let [r,n]=scores.reduce(([a,b],[x,y])=>[a+x,b+y],[0,0]),pct=n?Math.round(r/n*100):0
- $('rate').textContent=n?pct+'%':'—'
- document.querySelector('.ring').style.setProperty('--fill',pct+'%')
- $('tip').textContent=n?r+' correct across '+n+' attempts.':'Try a mixed question or explore a lab below.'
- $('stats').innerHTML=scores.map(([a,b],i)=>labels[i+1]+' · '+a+' / '+b+' correct<progress aria-label="'+labels[i+1]+'" max="'+(b||1)+'" value="'+a+'"></progress><br>').join('')+'<small>'+(saved?'Scores stay in this browser.':'Storage unavailable. Scores last until reload.')+'</small>'
-}
-let byte=42
+'use strict'
+const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+// Each entry contains a worked lesson followed by reusable recall prompts.
+const units=`Number systems|Each bit has a place value. From the right, double the weight each time. For 00101101, add 32 + 8 + 4 + 1 to get 45. Group the bits into 0010 and 1101 to get 2D. Leading zeros preserve width.|Do not treat a hexadecimal digit as a decimal place. A–F represent 10–15.
+Largest unsigned byte?|255|256|127|128|Eight bits give 256 patterns, starting at zero.
+Bits represented by one hex digit?|4|2|8|16|Four bits give the 16 possible digits 0–F.
+What happens when 11111111 + 1 is stored in eight unsigned bits?|Overflow with result 00000000|Result 11111111|Result 00000001|Underflow|The ninth bit cannot fit.
+#Logic gates|Evaluate inner gates first. If A=1, B=0 and C=1, then (A AND B) OR C gives 0 OR 1, so Y=1. For a truth table, count in binary from all zeros to all ones.|An OR gate includes the case where both inputs are 1. XOR excludes it.
+Which gate outputs 1 exactly when its two inputs differ?|XOR|OR|AND|NOR|The two matching rows give zero.
+How many rows cover three independent binary inputs?|8|3|6|9|There are 2³ combinations.
+Which two-input gate outputs 0 only for 11?|NAND|NOR|OR|AND|NAND inverts AND.
+#Algorithms & tracing|Use a trace table with one column per variable. Start Sum at 0. For I from 1 through 3, add I to Sum. The successive totals are 1, 3 and 6. Test typical, boundary and invalid data separately.|Initialise totals outside the loop. Resetting inside discards previous work.
+Which loop always runs its body at least once?|REPEAT … UNTIL|WHILE|A zero-trip FOR|IF|Its condition is tested after the body.
+Which operation increases a counter by one?|Count ← Count + 1|Count ← 1|Count ← Count * 1|Count ← Count - 1|The old value is read before assignment.
+For an inclusive range 1 to 10, which pair gives both valid limits?|1 and 10|0 and 11|2 and 9|1 and 11|The endpoints themselves are valid.
+#Images & sound|Raw bitmap bits = width × height × colour depth. A 40 × 20 image at 4 bits per pixel uses 3200 bits or 400 bytes. Raw audio bits = sample rate × duration × sample resolution × channels.|Divide bits by 8 for bytes. These formulas ignore metadata and compression.
+How many colours can 6 bits per pixel encode?|64|6|12|36|Two choices per bit give 2⁶.
+What does sample rate measure?|Samples per second|Bits per sample|Sound duration|Number of channels|A higher rate measures the waveform more often.
+Which compression allows exact reconstruction?|Lossless|Lossy|Downsampling|Colour reduction|All original data can be recovered.
+#Data transmission|A packet carries a header and payload, often with a trailer. Routers forward packets toward a destination. A receiver can use sequence numbers to restore order. With even parity, choose the extra bit to make the total number of ones even.|Parity detects any odd number of bit flips but can miss two flipped bits.
+Even parity bit for 1011000?|1|0|11|10|Three ones need one more to reach four.
+What helps reorder arriving packets?|Sequence number|Parity bit|File extension|Screen resolution|The receiver needs the original position.
+What is serial transmission?|Bits sent one after another on a channel|Multiple bits on parallel lines|Transfer in one direction only|Transfer without errors|Serial describes how bits travel.
+#CPU & memory|During fetch, the program counter supplies the next instruction address to the MAR. Memory returns the instruction via the MDR to the current instruction register. The control unit decodes it. The ALU performs arithmetic and logic.|Distinguish addresses from the data held at those addresses.
+Which register holds the next instruction address?|PC|MAR|MDR|CIR|The program counter tracks where to fetch next.
+Which component performs arithmetic?|ALU|Control unit|Address bus|ROM|The arithmetic logic unit carries out calculations.
+Which main memory loses contents without power?|RAM|ROM|SSD|Optical disc|Ordinary RAM is volatile.
+#Storage & devices|Magnetic disks use moving heads and rotating platters. SSDs use flash memory. For a portable recorder, low power use and resistance to movement favour an SSD. Sensors measure physical conditions and actuators produce physical changes.|Choose a device for the stated task and explain the consequence of its features.
+Which device changes a physical system?|Motor|Microphone|Temperature sensor|Scanner|A motor converts a control signal into motion.
+Which device reads printed barcodes?|Barcode scanner|Plotter|Speaker|Projector|A scanner captures the pattern as input.
+What converts an analogue sensor voltage to a digital value?|ADC|DAC|ALU|NIC|An analogue-to-digital converter samples and quantises.
+#Software & translation|An operating system allocates memory, schedules tasks and manages files. A device driver provides an interface to hardware. A compiler translates a program before execution. An interpreter processes instructions during execution.|A syntax error breaks a language rule. A logic error can produce a wrong answer in a valid program.
+Which software manages process scheduling?|Operating system|Spreadsheet|Linker|Browser|The scheduler allocates CPU time.
+What translates assembly language?|Assembler|Loader|Debugger|Formatter|An assembler produces machine code.
+A program divides a total by the wrong count. What type of fault is this if it runs?|Logic error|Syntax error|Missing driver|Power failure|The algorithm computes the wrong result.
+#Networks & web|A browser extracts the host name from a URL. DNS resolves it to an address. The browser can make an HTTPS request and render returned content. Within a LAN a switch forwards frames using MAC addresses. A router connects networks.|The web is one service carried over the internet.
+Which service resolves a domain name to an IP address?|DNS|HTML|FTP|CSS|DNS stores name records.
+Which device routes packets between networks?|Router|Repeater|Keyboard|Local switch only|Routers use destination network information.
+What does HTML describe?|Web page structure|Physical cable layout|IP allocation|Image compression|Elements identify headings, links and other content.
+#Databases & SQL|A table holds records in rows and fields in columns. For Student(ID, Name, Mark), SELECT Name FROM Student WHERE Mark >= 70 ORDER BY Name ASC returns qualifying names alphabetically.|WHERE filters rows. SELECT chooses columns. A primary key identifies a row even when two names match.
+Which field uniquely identifies a record by definition?|Primary key|Any text field|Repeated surname|Calculated average|A primary key must be unique and non-null.
+Which clause filters rows before grouping?|WHERE|ORDER BY|SELECT|FROM|Only matching rows pass the condition.
+Which expression counts every row?|COUNT(*)|SUM(Mark)|AVG(Mark)|MAX(ID)|COUNT(*) includes rows with missing field values.
+#Programming concepts|A variable stores a value. Use INTEGER for a count, REAL for a measurement and STRING for an identifier like 0042. A one-dimensional array stores indexed items. To find the largest, initialise Max to the first element and compare each remaining value.|Starting Max at zero fails when every value is negative.
+Which type preserves leading zeros in a product code?|STRING|INTEGER|REAL|BOOLEAN|A product code is a sequence of characters.
+What is 17 MOD 5?|2|3|5|0|17 equals 3 × 5 + 2.
+Which construct chooses between two paths?|IF … ELSE|OUTPUT|Assignment|Declaration|A condition selects the branch.
+#Automation & AI|A control system reads a sensor, compares a measurement with a target and changes an actuator. A thermostat can turn a heater on below a threshold. A rule-based expert system applies facts and rules through an inference engine.|Monitoring reports conditions. Automatic control also changes the system.
+Which component applies expert-system rules?|Inference engine|Display panel|Sensor|Actuator|It derives conclusions from known facts and rules.
+Which is an example of feedback?|Measuring temperature again after heating|Printing a timetable|Storing a file|Entering a password|The new measurement guides the next action.
+What is supervised learning based on?|Labelled examples|Only fixed timers|Unlabelled inputs only|Manual sorting alone|Training examples pair features with target values.
+#Signed integers|In eight-bit two’s complement the top bit weighs −128. For 11111010, add −128 + 64 + 32 + 16 + 8 + 2 = −6. To negate a representable non-minimum value, invert the bits and add one.|The range is asymmetric. Positive 128 cannot fit in signed eight-bit two’s complement.
+Minimum eight-bit two’s complement integer?|−128|−127|0|−255|Only the sign bit needs to be set.
+What is 11111111 in eight-bit two’s complement?|−1|255|−127|0|The positive weights sum to 127.
+Which shift typically preserves the sign of a signed negative integer?|Arithmetic right|Logical right|Rotate left|Logical left|The sign bit is copied into the vacated position.
+#Stacks & queues|Push A then B onto a stack. A pop removes B. Enqueue A then B into a queue. A dequeue removes A. A circular queue can advance its rear index using (Rear + 1) MOD Capacity.|Check for underflow before removal. Track the count to distinguish full and empty circular queues.
+Which structure is LIFO?|Stack|Queue|Set|Graph|The most recently pushed item leaves first.
+Which operation removes the front queue element?|Dequeue|Push|Peek|Enqueue|Enqueue adds at the rear.
+What is the next circular index after 7 with capacity 8 and zero-based indexing?|0|8|1|7|8 MOD 8 wraps to zero.
+#Searching & sorting|Binary search compares a target with the middle element of a sorted range. Searching for 9 in [2,4,6,9,12], compare 6 then search the upper half. Insertion sort grows a sorted prefix by shifting larger items right.|A binary search must exclude the midpoint on the next iteration when the comparison fails.
+Which search requires sorted data in its usual array form?|Binary search|Linear search|Sequential scan|Exhaustive scan|Ordering lets a comparison eliminate half the range.
+Worst-case time for linear search on n elements?|O(n)|O(1)|O(log n)|O(n²)|An absent target can require checking every item.
+Which algorithm repeatedly compares adjacent pairs and swaps inverted ones?|Bubble sort|Binary search|Depth-first search|Linear search|Each pass moves an extreme item toward its final position.
+#Recursion & objects|A recursive function needs a stopping case and a smaller subproblem. Factorial(3) = 3 × 2 × 1. Each call has its own local state. In object-oriented code a class defines attributes and methods, while an object is an instance.|Returning from a recursive call resumes the caller. Printing a value is different from returning it.
+What stops recursive descent?|Base case|Constructor|Private field|Loop counter alone|The base case returns without another recursive call.
+What is an instance of a class?|Object|Method header|Parameter list|Source file|Each instance can maintain its own state.
+What does encapsulation support?|Controlled access to internal state|Automatic sorting|Faster network links|Unlimited recursion|Methods can protect how attributes change.
+#Relational design|A foreign key references a candidate key in another or the same table. To represent students taking many courses, use Enrolment(StudentID, CourseID). A composite key can prevent duplicate pairs.|In second normal form each non-key attribute must depend on the whole candidate key, assuming first normal form.
+Which structure resolves a many-to-many relationship?|Junction table|Repeated columns|Single text list|Sorted report|Each row represents one link.
+Which constraint prevents dangling references?|Referential integrity|Display formatting|Ordering|Averaging|A non-null foreign key must match a referenced key.
+Which SQL operation combines matching rows from related tables?|INNER JOIN|DELETE|DROP|ORDER BY|The join condition specifies which rows match.`.split('\n#').map(s=>{
+ let [head,...lines]=s.split('\n'),[name,lesson,tip]=head.split('|')
+ return {name,lesson,tip,cards:lines.map(l=>{let [q,a,b,c,d,why]=l.split('|');return [q,[a,b,c,d],why]})}
+})
 const fmt=(x,b)=>x.toString(b).toUpperCase().padStart(b===2?8:b===16?2:1,'0')
-function draw(sync=true){
- if(sync)$('value').value=fmt(byte,+$('base').value)
- $('hint').textContent='Flip a bit to add or remove its place value.'
- all('#bits button').forEach((el,i)=>{let w=128>>i;el.innerHTML=w+'<em>'+Number(!!(byte&w))+'</em>';el.setAttribute('aria-pressed',!!(byte&w))})
- $('converted').innerHTML=[2,10,16].map((b,i)=>'<div>'+['Binary','Denary','Hexadecimal'][i]+'<output>'+fmt(byte,b)+'</output></div>').join('')
- $('sum').textContent=([128,64,32,16,8,4,2,1].filter(w=>w&byte).join(' + ')||0)+' = '+byte
-}
-for(let i=0;i<8;i++){let el=document.createElement('button');el.onclick=()=>{byte^=128>>i;draw()};$('bits').append(el)}
-$('base').onchange=()=>draw()
-$('value').oninput=()=>{
- let s=$('value').value.trim(),b=+$('base').value
- if(!({2:/^[01]{1,8}$/,10:/^\d{1,3}$/,16:/^[\da-f]{1,2}$/i})[b].test(s)||parseInt(s,b)>255){$('hint').textContent='Enter 0–255 in the selected base. Showing the last valid byte.';return}
- byte=parseInt(s,b);draw(false)
-}
 const gates={AND:(a,b)=>a&b,OR:(a,b)=>a|b,XOR:(a,b)=>a^b,NAND:(a,b)=>1-(a&b),NOR:(a,b)=>1-(a|b),NOT:a=>1-a}
-let A=1,B=0
-$('gate').innerHTML=Object.keys(gates).map(g=>'<option>'+g+'</option>').join('')
-function logic(){
- let g=$('gate').value,one=g==='NOT',f=gates[g],y=f(A,B)
- $('B').hidden=one
- for(let [id,v] of [['A',A],['B',B]]){$(id).textContent=id+' = '+v;$(id).setAttribute('aria-pressed',!!v)}
- $('truth').innerHTML='<tr><th>A</th>'+(one?'':'<th>B</th>')+'<th>Y</th></tr>'+(one?[0,2]:[0,1,2,3]).map(i=>{
- let a=i>>1,b=i%2
- return '<tr class="'+(a===A&&(one||b===B)?'active':'')+'"><td>'+a+'</td>'+(one?'':'<td>'+b+'</td>')+'<td>'+f(a,b)+'</td></tr>'
- }).join('')
- let wire=(x,h,v,t)=>'<path d="M'+x+' '+h+'h70" stroke="'+(v?'#9ff2cb':'#657893')+'" stroke-width="4"/><text x="'+(x+35)+'" y="'+(h-10)+'">'+t+'='+v+'</text>'
- $('circuit').innerHTML='<svg viewBox="0 0 310 170" fill="white" text-anchor="middle" font-family="monospace">'+wire(20,one?85:55,A,'A')+(one?'':wire(20,115,B,'B'))+wire(220,85,y,'Y')+'<rect x="90" y="25" width="130" height="120" rx="20" fill="#303959"/><text x="155" y="93" font-size="24">'+g+'</text></svg>'
- $('rule').textContent='Y is 1 when '+({AND:'both inputs are 1',OR:'at least one input is 1',XOR:'the inputs differ',NAND:'at least one input is 0',NOR:'both inputs are 0',NOT:'A is 0'})[g]+'.'
-}
-$('A').onclick=()=>{A^=1;logic()};$('B').onclick=()=>{B^=1;logic()};$('gate').onchange=logic
-// Parse integer expressions without executing user-supplied JavaScript.
-function simulate(src){
- let line=1,steps=0,vars=Object.create(null),trace=[],output=[],stack=[],jump={}
- function fail(msg){throw Error('Line '+line+' • '+msg)}
- if(src.length>8000)fail('Program exceeds 8,000 characters.')
- let lines=src.toUpperCase().replaceAll('<-','←').split('\n').map(s=>s.split('//')[0].trim())
- function safe(n){if(!Number.isSafeInteger(n))fail('Integer too large.');return n}
- function expr(s){
- let tokens=s.match(/[A-Z]\w*|\d+|\S/g)||[],p=0
- if(tokens.length>120)fail('Shorten this expression.')
- function atom(){
- let t=tokens[p++]
- if(t==='-')return -atom()
- if(t==='('){let n=add();if(tokens[p++]!==')')fail('Expected )');return n}
- if(t&&/^\d+$/.test(t))return safe(Number(t))
- if(t&&Number.isInteger(vars[t]))return vars[t]
- fail('Expected a number or assigned variable near '+(t||'end of expression'))
- }
- function mul(){let n=atom();while(tokens[p]==='*'){p++;n=safe(n*atom())}return n}
- function add(){let n=mul();while(['+','-'].includes(tokens[p])){let op=tokens[p++];n=safe(n+(op==='+'?1:-1)*mul())}return n}
- let n=add();if(p!==tokens.length)fail('Unexpected '+tokens[p]);return n
- }
- lines.forEach((s,i)=>{
- line=i+1
- let m=s.match(/^FOR +([A-Z]\w*) *← *(.+?) +TO +(.+)$/)
- if(m)stack.push([i,m[1]])
- else if(/^NEXT\b/.test(s)){let start=stack.pop();if(!start||s.replace(/ +/g,' ')!=='NEXT '+start[1])fail('Check matching FOR and NEXT names.');jump[start[0]]=i}
- })
- if(stack.length){line=stack.pop()[0]+1;fail('Missing NEXT.')}
- function set(k,n){vars[k]=n;trace.push(line+'   '+k+' ← '+n)}
- for(let pc=0;pc<lines.length;pc++){
- line=pc+1;if(++steps>2000)fail('Stopped after 2,000 steps.')
- let s=lines[pc],m
- if(!s)continue
- if(m=s.match(/^DECLARE +([A-Z]\w*) *: *INTEGER$/))vars[m[1]]=null
- else if(m=s.match(/^OUTPUT +(.+)$/))output.push(expr(m[1]))
- else if(m=s.match(/^([A-Z]\w*) *← *(.+)$/))set(m[1],expr(m[2]))
- else if(m=s.match(/^FOR +([A-Z]\w*) *← *(.+?) +TO +(.+)$/)){
- let k=m[1],n=expr(m[2]),end=expr(m[3])
- if(n>end){pc=jump[pc];continue}
- stack.push({pc,k,n,end});set(k,n)
- }else if(/^NEXT\b/.test(s)){
- let loop=stack.at(-1)
- if(loop.n<loop.end){set(loop.k,++loop.n);pc=loop.pc}else stack.pop()
- }else fail('Unsupported statement. Try X ← 3 or OUTPUT X.')
- }
- return {output,trace}
-}
-function run(){
- try{let r=simulate($('code').value);$('out').textContent=r.output.join('\n')||'No OUTPUT statement ran.';$('trace').textContent=r.trace.join('\n')||'No assignments.'}
- catch(e){$('out').textContent=e.message;$('trace').textContent=''}
-}
 const rand=n=>Math.floor(Math.random()*n)
 function drill(t){
  let a=rand(2),b=rand(2),x=rand(254)+1
@@ -158,22 +118,401 @@ function drill(t){
  let n=rand(6)+2,start=rand(10),step=rand(5)+1,r=start+n*step
  return ['What is printed?\nX ← '+start+'\nFOR I ← 1 TO '+n+'\n    X ← X + '+step+'\nNEXT I\nOUTPUT X',[r,r-step,r+step,r+step*2].map(String),'The loop runs '+n+' times, including both endpoints. '+start+' + '+n+' × '+step+' = '+r+'.']
 }
-function ask(){
- let t=$('topic').selectedIndex-1;if(t<0)t=rand(3)
- let [q,options,reason]=drill(t),answer=options[0],done=false
- $('question').textContent=q;$('choices').replaceChildren();$('feedback').textContent='';$('next').hidden=true
- while(options.length){
- let v=options.splice(rand(options.length),1)[0],btn=document.createElement('button')
- btn.textContent=v;btn.onclick=()=>{
- if(done)return;done=true
- let ok=v===answer;scores[t][0]+=Number(ok);scores[t][1]++
- try{localStorage.cpV1=JSON.stringify(scores)}catch{saved=false}
- all('#choices button').forEach(el=>{el.disabled=true;if(el.textContent===answer)el.classList.add('primary')})
- $('feedback').textContent=(ok?'Correct! ':'You chose '+v+'. Answer: '+answer+'. ')+reason
- $('next').hidden=false
- };$('choices').append(btn)
+// Numerical variations supplement the recall bank.
+function variation(t){
+ let n=rand(14)+2,k=rand(5)+2,x=rand(8)+1
+ function numeric(q,a,why){return [q,[a,a+1,a+2,a-1].map(String),why]}
+ if(t===3){
+ if(rand(2))return numeric('A bitmap is '+n+' × '+x+' pixels at 8 bits per pixel. How many bytes before metadata?',n*x,'Each pixel uses one byte. Multiply '+n+' by '+x+'.')
+ return numeric('Mono audio uses 8 bits per sample at '+k+' kHz for '+n+' seconds. How many bytes before compression?',k*1000*n,'Multiply '+k+'000 samples per second by '+n+' seconds and one byte per sample.')
  }
+ if(t===4){let bits=fmt(rand(256),2),ones=bits.split('1').length-1;return ['Which even parity bit should be added to '+bits+'?',[String(ones%2),String(1-ones%2)],'There are '+ones+' ones. The total must be even.']}
+ if(t===10)return numeric('Evaluate ('+n+' * '+k+') MOD '+x+'.',n*k%x,'Divide '+n*k+' by '+x+' and keep the remainder.')
+ if(t===12){let v=rand(128)+128;return numeric('Interpret '+fmt(v,2)+' as eight-bit two’s complement.',v-256,'The sign bit is set. Subtract 256 from '+v+'.')}
+ if(t===13)return numeric('A circular queue has '+n+' slots, numbered from 0. Starting at index '+(n-1)+', advance '+k+' places. Which index is reached?',(n-1+k)%n,'Use ('+(n-1)+' + '+k+') MOD '+n+'.')
+ return units[t].cards[rand(3)]
 }
-$('topic').onchange=ask;$('next').onclick=ask
-draw();logic();run();ask();go(0)
-</script></html>
+const names=['Overview','Study notes','Flashcards','Practice','Timed mock','Mistakes','Number lab','Circuit builder','Pseudocode','Progress','Settings']
+const icons=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14','M3 6v14h15 M6 3h15v14H6z','M4 12l5 5L20 6','M21 13a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 8v5l4 2 M9 1h6','M4 10a8 8 0 1 1 2 8 M4 4v6h6','M2 5h6v14H2z M12 8l3-3v14 M12 19h7','M2 5h6v14H2 M8 8h7v8H8 M15 12h7','M7 6l-6 6 6 6 M17 6l6 6-6 6 M14 3l-4 18','M3 20V9 M10 20V4 M17 20v-7 M1 21h21','M3 6h18 M3 12h18 M3 18h18 M7 4v4 M16 10v4 M10 16v4']
+const icon=i=>'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[i]+'"/></svg>'
+const art=`<svg class="art" viewBox="0 0 360 250" fill="none" aria-hidden="true"><defs>
+<linearGradient id="slab" x2="1" y2="1"><stop stop-color="#9780fc"/><stop offset="1" stop-color="#312d89"/></linearGradient>
+<linearGradient id="top" x2=".75" y2="1"><stop stop-color="#72ffe4"/><stop offset="1" stop-color="#588bfc"/></linearGradient>
+<pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#b4b8ff" opacity=".36"/></pattern></defs>
+<rect width="360" height="250" fill="url(#dots)"/>
+<g stroke="#9994fd"><path d="M0 194l106-54m150-45 80-40M13 70l95 47m140 28 84 42M100 225l73-37 83 42"/><path d="M8 173l92-46m158-18 95-47M50 71l73 36m133 27 85 42" opacity=".4"/></g>
+${[54,27,0].map((y,i)=>`<g transform="translate(0 ${y})"><path d="M72 94v13l107 54 108-54V94" fill="#272563" stroke="#9e91ff"/><path d="M72 94l107-54 108 54-108 54z" fill="url(#${i===2?'top':'slab'})" stroke="#b1d5ff" stroke-width="2"/><path d="M179 148v13m-64-39 27 14" stroke="#76ffe3" stroke-width="3"/></g>`).join('')}
+<path d="M105 94l74-37 74 37-74 37z" fill="#18325d" stroke="#d0fff4" stroke-width="2"/>
+<path d="M161 84l-19 10 19 10m37-20 19 10-19 10m-8-28-20 36" stroke="#86ffe0" stroke-width="5" stroke-linejoin="round"/>
+<g fill="#86ffdb"><circle cx="50" cy="71" r="4"/><circle cx="336" cy="55" r="4"/><circle cx="100" cy="225" r="4"/><path d="M266 20l3 10 10 3-10 3-3 10-3-10-10-3 10-3zM58 157l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g></svg>`
+let db={course:0,stats:units.map(()=>[0,0]),errors:[],days:{},known:[],done:[],history:[],goal:10,program:'',exam:null},page=0,topic=0
+const key='CambridgePrep2',day=(n=0)=>{let d=new Date();d.setDate(d.getDate()-n);return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')}
+try{
+ let stored=localStorage.getItem(key)
+ if(stored)db=JSON.parse(stored)
+ else{
+ let old=JSON.parse(localStorage.cpV1||'null')
+ if(old)old.forEach((s,i)=>db.stats[i]=s)
+ else if(localStorage.cpStats)db.stats[0]=JSON.parse(localStorage.cpStats).reduce(([a,b],[x,y])=>[a+x,b+y],[0,0])
+ }
+}catch{$('alert').textContent='Could not read saved scores.'}
+const count=()=>db.course?units.length:12
+const totals=()=>db.stats.reduce(([a,b],[x,y])=>[a+x,b+y],[0,0])
+const accuracy=(a,n)=>n?Math.round(100*a/n)+'%':'—'
+function streak(){let n=0,i=db.days[day()]?0:1;while(db.days[day(i++)])n++;return n}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(db))}catch{$('alert').textContent='Browser storage unavailable. Keep this tab open to retain progress.'}
+ let [a,n]=totals();$('xp').textContent=(a*10+(n-a)*2)+' XP · '+streak()+'d streak'
+}
+const view=s=>$('page').innerHTML=s
+const btn=(t,action,c='')=>`<button class="${c}" onclick="${action}">${t}</button>`
+const bar=(v,m)=>`<div class="track"><div style="width:${Math.min(100,100*v/(m||1))}%"></div></div>`
+const title=(a,b)=>`<h1>${a}</h1><p>${b}</p>`
+const options=(k=-1,mixed=true)=> (mixed?'<option value="-1">All topics</option>':'')+units.slice(0,count()).map((u,i)=>`<option value="${i}" ${i===k?'selected':''}>${u.name}</option>`).join('')
+function changeCourse(){db.course=+$('course').value;topic=0;save();go(0)}
+function go(i){
+ if(db.exam&&i!==4){i=4}
+ page=i;$('side').classList.remove('open');$('crumb').textContent=names[i];$('course').value=db.course;$('course').disabled=!!db.exam
+ document.querySelector('nav').innerHTML=names.map((n,j)=>({1:'Learn',3:'Test yourself',6:'Interactive labs',9:'Your space'}[j]?`<b>${({1:'Learn',3:'Test yourself',6:'Interactive labs',9:'Your space'})[j]}</b>`:'')+btn(icon(j)+n,'go('+j+')',j===i?'active':'')).join('')
+ document.title=names[i]+' · CambridgePrep'
+ ;[home,notes,()=>deck(),()=>practice(),mock,mistakes,numberLab,circuit,editor,progress,settings][i]()
+ window.scrollTo(0,0)
+}
+function home(){
+ let [a,n]=totals(),today=db.days[day()]||0,remaining=Math.max(0,db.goal-today)
+ view(`<div class="hero">${art}<div><b>Computer science &nbsp; / &nbsp; Daily practice</b><h1>${remaining?'Ready to practise?':'Daily goal reached!'}</h1><p>${remaining?remaining+' more question'+(remaining===1?'':'s')+' to reach your goal today.':'Keep going or review your answers.'}</p>${btn('Start practice &nbsp; →','go(3)','primary')}</div></div>
+ <h2>Interactive labs</h2><div class="trio">${[6,7,8].map((j,i)=>btn(`<div class="between"><span class="icon">${icon(j)}</span><span class="muted">↗︎</span></div>${names[j]}<small>${['Convert, shift and add bytes.','Wire gates and explore truth tables.','Run code and step through variables.'][i]}</small>`,'go('+j+')','tile')).join('')}</div>
+ <h2>Study snapshot</h2><div class="split"><article><div class="between"><h3>Daily goal</h3><strong>${today} / ${db.goal}</strong></div>${bar(today,db.goal)}
+ <div class="week">${Array.from({length:7},(_,i)=>{let d=new Date();d.setDate(d.getDate()-6+i);let v=db.days[day(6-i)]||0;return '<div><small>'+d.toLocaleDateString('en',{weekday:'short'})+'</small><div class="dot '+(v?'hit':'')+'">'+(v||'·')+'</div></div>'}).join('')}</div>
+ <div class="between"><span>All-time accuracy &nbsp; <strong>${accuracy(a,n)}</strong></span>${btn('Progress →','go(9)')}</div></article>
+ <article><b>Up next</b><h2>${db.errors.length?db.errors.length+' to revisit':'Quick recall'}</h2><p>${db.errors.length?'Retry a missed question with fresh eyes.':'Test yourself before revealing the answer.'}</p>${btn(db.errors.length?'Review mistakes':'Open flashcards',db.errors.length?'go(5)':'go(2)')}</article></div>`)
+}
+function notes(){
+ view(title('Study notes','Pick a topic for a short explanation, a common pitfall and a recall check.')+`<div class="grid"><article><input type="search" placeholder="Search topics…" aria-label="Search notes" oninput="filterNotes(this.value)" style="width:100%"><div id="list"></div></article><article id="lesson"></article></div>`)
+ filterNotes('');lesson(topic,false)
+}
+function filterNotes(s){$('list').innerHTML=units.slice(0,count()).map((u,i)=>(u.name+' '+u.lesson).toLowerCase().includes(s.toLowerCase())?btn((db.done.includes(i)?'✓ ':'')+u.name,'lesson('+i+')','choice'):'').join('')||'No match'}
+function lesson(i,scroll=true){
+ topic=i;let u=units[i]
+ $('lesson').innerHTML=`<b>${i<12?'Core':'A Level extension'} • ${i+1}</b><h2>${u.name}</h2><p>${u.lesson}</p><article><b>Watch out</b><p>${u.tip}</p></article><h3>Recall check</h3>${u.cards.map(([q,o,w])=>`<details><summary>${q}</summary><p>${o[0]}. ${w}</p></details>`).join('')}<br><div class="row">${btn(db.done.includes(i)?'✓ Read':'Mark as read','markRead()')}${btn('Practise','go(3);practice('+i+')','primary')}</div>`
+ if(scroll&&innerWidth<590)$('lesson').scrollIntoView()
+}
+function markRead(){db.done=db.done.filter(x=>x!==topic).concat(db.done.includes(topic)?[]:[topic]);save();filterNotes(document.querySelector('input').value);lesson(topic,false)}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+let cards,cardTopic,flipped
+function deck(t=-1,all=false){
+ cardTopic=t;flipped=false;cards=shuffle(units.slice(0,count()).flatMap((u,i)=>t<0||t===i?u.cards.map((c,j)=>[i,j]):[]).filter(c=>all||!db.known.includes(c.join('-'))));flash()
+}
+function flash(){
+ let c=cards[0],body=''
+ if(c){
+ let [i,j]=c,[q,o,w]=units[i].cards[j]
+ body=btn('<b>'+units[i].name+'</b>'+(flipped?o[0]:q)+'<small>'+(flipped?w:'Tap to reveal')+'</small>','flipped=!flipped;flash()','flash')+(flipped?'<div class="between">'+btn('Study again','gradeCard(false)')+btn('Got it ✓','gradeCard(true)','primary')+'</div>':'')
+ }else body='<article>Deck complete. '+btn('Review all','deck(cardTopic,true)')+'</article>'
+ view(title('Flashcards','Recall the answer first. Cards marked “Got it” stay out of your next session.')+'<div class="between"><select aria-label="Card topic" onchange="deck(+this.value)">'+options(cardTopic)+'</select>'+cards.length+' remaining</div>'+body)
+}
+function gradeCard(ok){let c=cards.shift(),k=c.join('-');db.known=db.known.filter(x=>x!==k);if(ok)db.known.push(k);else cards.push(c);save();flipped=false;flash()}
+function make(t){
+ if(t<0)t=rand(count())
+ let [q,o,why]=t<3&&rand(4)!==0?drill(t):rand(2)?variation(t):units[t].cards[rand(3)]
+ return {t,q,o:shuffle([...o]),why,a:o[0]}
+}
+function record(item,v){
+ let {q,t,a}=item,ok=a===v
+ db.stats[t][1]++;db.stats[t][0]+=Number(ok)
+ db.days[day()]=(db.days[day()]||0)+1
+ db.errors=db.errors.filter(x=>x.q!==q)
+ if(!ok)db.errors.unshift(item)
+ save()
+}
+function choices(item,action,selected,lock=false){
+ return '<pre>'+esc(item.q)+'</pre>'+item.o.map((v,i)=>btn('<span>'+'ABCD'[i]+'</span>'+esc(v),action+'('+i+')','choice '+(lock?v===item.a?'ok':v===selected?'bad':'':v===selected?'on':''))).join('')
+}
+const explain=(x,v)=>`<article class="${v===x.a?'ok':'bad'}"><strong>${v===x.a?'Correct':(v==null?'Unanswered':'You chose '+esc(v))+' · Answer: '+esc(x.a)}</strong><br>${esc(x.why)}</article>`
+let current,mode,locked
+function practice(t=-1,retry=null){
+ mode=t;locked=false
+ let prior=current?.q
+ for(let i=0;i<8;i++){current=retry||make(t);if(current.q!==prior)break}
+ view(title(retry?'Retry a mistake':'Practice','Choose one answer for instant feedback.')+(retry?'':`<select aria-label="Practice topic" onchange="practice(+this.value)">${options(t)}</select>`)+`<article><b>${units[current.t].name} · 1 mark</b><div id="answers">${choices(current,'answer')}</div><div id="why" role="status"></div></article>`)
+}
+function answer(i){
+ if(locked)return;locked=true;let v=current.o[i];record(current,v)
+ $('answers').innerHTML=choices(current,'answer',v,true)
+ document.querySelectorAll('.choice').forEach(b=>b.disabled=true)
+ $('why').innerHTML=explain(current,v)+'<div class="row">'+btn(page===5?'Back to mistakes':'Next question →',page===5?'mistakes()':'practice(mode)','primary')+btn('Study topic','topic=current.t;db.course=Math.max(db.course,Number(topic>=12));go(1)')+'</div>'
+}
+function mistakes(){
+ view(title('Mistakes','Correct a question to remove it from this list. Includes unanswered mock questions across both courses.')+(db.errors.length?db.errors.map((x,i)=>`<article><b>${units[x.t].name}</b><pre>${esc(x.q)}</pre>${btn('Retry','practice(-1,db.errors['+i+'])')}</article>`).join(''):'<article>No mistakes waiting. '+btn('Practise','go(3)')+'</article>'))
+}
+function mock(){
+ if(db.exam){renderExam();return}
+ view(title('Timed mock','Original mixed-topic mini-mocks. Each question is worth one mark. No penalty for guessing.')+`<article><h3>Choose your session</h3><p>The timer continues if the tab closes. On expiry, saved answers are marked when the page is next active. Finish before switching tools.</p><div class="row">${[5,10,20].map(n=>btn(n+' questions · '+n+' min','start('+n+')')).join('')}</div></article>`+historyList())
+}
+function start(n){
+ let items=[],bag=[]
+ while(items.length<n){
+ if(!bag.length)bag=shuffle(Array.from({length:count()},(_,i)=>i))
+ let t=bag.pop(),x=make(t)
+ if(!items.some(y=>x.q===y.q))items.push(x)
+ }
+ db.exam={items,answers:Array(n).fill(null),end:Date.now()+60000*n,i:0,flags:[]};save();go(4)
+}
+function renderExam(){
+ let {items,answers,i,flags}=db.exam
+ view(`<div class="between"><h2>Question ${i+1} / ${items.length}</h2><span class="clock" id="time"></span></div><article>${choices(items[i],'pick',answers[i])}<br><div class="between">${btn(flags.includes(i)?'Unflag':'Flag for review','flag()')}${i+1<items.length?btn('Next →','jump('+(i+1)+')','primary'):btn('Finish','finish(false)','primary')}</div></article>
+ <div class="row">${items.map((_,j)=>btn((flags.includes(j)?'⚑ ':'')+(j+1)+(answers[j]!=null?' ✓':''),'jump('+j+')',i===j?'on':'')).join('')}</div><p>${answers.filter(a=>a==null).length} unanswered</p>${btn('Submit mock','finish(false)')}`)
+ tick()
+}
+function pick(j){if(Date.now()>=db.exam.end)return finish(true);let e=db.exam;e.answers[e.i]=e.items[e.i].o[j];save();renderExam()}
+function jump(i){db.exam.i=i;save();renderExam()}
+function flag(){let e=db.exam;e.flags=e.flags.includes(e.i)?e.flags.filter(i=>i!==e.i):[...e.flags,e.i];save();renderExam()}
+function tick(){
+ if(!db.exam)return
+ let s=Math.ceil((db.exam.end-Date.now())/1000)
+ if(s<=0)return finish(true)
+ if($('time'))$('time').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
+}
+function finish(auto){
+ if(!auto&&!confirm('Submit all answers now? Unanswered questions score zero.'))return
+ let e=db.exam;db.exam=null
+ e.score=e.items.filter((x,i)=>x.a===e.answers[i]).length
+ e.items.forEach((x,i)=>record(x,e.answers[i]))
+ e.date=new Date().toLocaleDateString();db.history.unshift(e);db.history.length=Math.min(10,db.history.length);save();$('course').disabled=false;report(0)
+}
+function report(j){
+ let e=db.history[j];view(title(e.score+' / '+e.items.length+' correct','Mock review · '+e.date)+btn('Back to mocks','go(4)')+e.items.map((x,i)=>'<article><b>'+(i+1)+' · '+units[x.t].name+'</b><pre>'+esc(x.q)+'</pre>'+explain(x,e.answers[i])+'</article>').join(''));window.scrollTo(0,0)
+}
+function historyList(){return '<h2>Latest mocks</h2>'+ (db.history.map((e,i)=>'<div class="line between">'+e.date+' · '+e.score+'/'+e.items.length+btn('Review','report('+i+')')+'</div>').join('')||'<p>Your last 10 results will appear here.</p>')}
+function progress(){
+ let [a,n]=totals()
+ view(title('Progress','XP includes earlier scores. Earn 10 for a correct answer or 2 for a miss. Streaks count consecutive days with marked questions.')+`<div class="trio">${[['Correct',a+' / '+n],['Accuracy',accuracy(a,n)],['Study streak',streak()+' days']].map(([s,v])=>'<article><b>'+s+'</b><div class="num">'+v+'</div></article>').join('')}</div><h2>Achievements</h2><div class="row">${[[n>0,'First attempt'],[a>=10,'Ten correct'],[db.known.length>=10,'Recall pro'],[streak()>=3,'Three days'],[db.history.some(e=>e.score===e.items.length),'Perfect mock']].map(([ok,s])=>'<span class="tag" style="'+(ok?'':'background:#232e41;color:#a9b6cc')+'">'+(ok?'✓ ':'○ ')+s+'</span>').join('')}</div><h2>All topics</h2><article>${db.stats.map(([r,t],i)=>'<div class="between">'+units[i].name+'<small>'+r+' / '+t+' · '+accuracy(r,t)+'</small></div>'+bar(r,t)).join('')}</article>`+historyList())
+}
+function settings(){
+ view(title('Settings','Scores and saved code stay in this browser. Use separate browser profiles for different learners.')+`<article><label>Daily question goal<select onchange="db.goal=+this.value;save()">${[5,10,15,20,30,50].map(n=>'<option '+(n===db.goal?'selected':'')+'>'+n+'</option>').join('')}</select></label><h2>Download progress</h2><p>Export topic totals for your records. This file excludes your programs.</p><a download="CambridgePrep-scores.csv" href="data:text/csv;charset=utf-8,${encodeURIComponent('Topic,Correct,Attempts\n'+db.stats.map((s,i)=>units[i].name+','+s.join(',')).join('\n'))}">Save CSV</a></article><p>Independent practice for selected topics. No official exam questions or affiliation with Cambridge International.</p>`)
+}
+let byte=42,base=10,other=1
+function numberLab(){
+ view(title('Number lab','Switch bases, flip bits and check how eight-bit arithmetic behaves.')+`<article><div class="row"><label>Base<select onchange="base=+this.value;paint()">${[10,2,16].map((v,i)=>'<option value="'+v+'" '+(base===v?'selected':'')+'>'+['Denary','Binary','Hexadecimal'][i]+'</option>').join('')}</select></label><label>Unsigned value<input id="val" oninput="readByte()"></label></div><p id="hint"></p><div class="bits" id="bits"></div><pre id="representation"></pre><div class="row">${btn('← Shift left','byte=byte*2%256;paint()')}${btn('Shift right →','byte=byte>>1;paint()')}${btn('Invert','byte^=255;paint()')}</div><p>Logical shifts discard the outgoing bit and bring in a zero.</p></article><article><h3>Add a second byte</h3><label>Denary (0–255)<input type="number" min="0" max="255" id="second" value="${other}" oninput="addition()"></label><pre id="total"></pre></article>`)
+ paint()
+}
+function readByte(){
+ let s=$('val').value.trim()
+ if(!({2:/^[01]{1,8}$/,10:/^\d{1,3}$/,16:/^[\da-f]{1,2}$/i})[base].test(s)||parseInt(s,base)>255){$('hint').textContent='Out of range or invalid digit. Showing last valid byte.';return}
+ byte=parseInt(s,base);paint(false)
+}
+function paint(sync=true){
+ if(sync)$('val').value=fmt(byte,base)
+ $('hint').textContent='Select a bit to change its value.'
+ let weights=[128,64,32,16,8,4,2,1]
+ $('bits').innerHTML=weights.map(w=>btn(w+'<strong>'+Number(!!(byte&w))+'</strong>','byte^='+w+';paint()',byte&w?'on':'')).join('')
+ $('representation').textContent='Binary        '+fmt(byte,2)+'\nHexadecimal   '+fmt(byte,16)+'\nDenary        '+byte+' = '+(weights.filter(w=>w&byte).join(' + ')||0)+'\nSigned        '+(byte>=128?byte-256:byte)+' (two’s complement)'
+ addition()
+}
+function addition(){
+ let v=$('second').valueAsNumber
+ if(!Number.isInteger(v)||v<0||v>255){$('total').textContent='Use a whole byte.';return}
+ other=v;let n=byte+v
+ $('total').textContent='  '+fmt(byte,2)+'\n+ '+fmt(v,2)+'\n= '+fmt(n,2)+'\n'+byte+' + '+v+' = '+n+'\nStored byte: '+fmt(n%256,2)+(n>255?' · Overflow! Carry = 1':' · No overflow')
+}
+let nodes=[['XOR',0,1],['AND',3,2]],inputs=[1,0,1],drag=''
+const signal=i=>i<3?'ABC'[i]:'G'+(i-2)
+function calculate(v){
+ let values=[...v]
+ for(let [g,a,b] of nodes)values.push(gates[g](values[a],values[b]))
+ return values
+}
+function circuit(){
+ view(title('Circuit builder','Drag a gate into the board or tap it to add. Select input sources from A, B, C or any earlier gate. The last gate drives Y.')+`<article><div class="row">${Object.keys(gates).map(g=>`<button draggable="true" ondragstart="drag='${g}';event.dataTransfer.setData('text/plain',drag)" ondragend="drag=''" onclick="addGate('${g}')">+ ${g}</button>`).join('')}</div><div class="board" ondragover="event.preventDefault()" ondrop="event.preventDefault();if(drag)addGate(drag);drag=''"><div id="wiring"></div></div><div class="row">${btn('Undo last gate','if(nodes.length)nodes.pop();wire()')}${btn('Clear board','nodes=[];wire()')}${btn('Load example', "nodes=[['XOR',0,1],['AND',3,2]];wire()")}</div><p id="limit"></p></article><article><h3>Truth table</h3><div class="scroll" id="truth"></div></article>`)
+ wire()
+}
+function addGate(g){if(nodes.length<8)nodes.push([g,nodes.length?nodes.length+2:0,nodes.length?2:1]);wire()}
+function wire(){
+ let vals=calculate(inputs)
+ $('limit').textContent=nodes.length+' / 8 gates. '+(nodes.length===8?'Remove a gate to add another.':'')
+ let html='<div class="row">'+inputs.map((v,i)=>btn(signal(i)+' = '+v,'inputs['+i+']^=1;wire()',v?'on':'')).join('')+'</div>'
+ nodes.forEach(([g,a,b],i)=>{
+ function port(k,n){return `<select aria-label="Gate ${i+1} input ${k}" onchange="nodes[${i}][${k}]=+this.value;wire()">${vals.slice(0,i+3).map((v,j)=>'<option value="'+j+'" '+(n===j?'selected':'')+'>'+signal(j)+' · '+v+'</option>').join('')}</select>`}
+ html+='<div class="row">'+port(1,a)+(g==='NOT'?'':port(2,b))+' → <strong>'+g+'</strong> → <span class="wire">'+signal(i+3)+' = '+vals[i+3]+'</span></div>'
+ })
+ $('wiring').innerHTML=html+diagram(vals)+(nodes.length?'<b>Output Y = '+vals.at(-1)+'</b>':'<p>Drop a gate here</p>')
+ $('truth').innerHTML=nodes.length?'<table><tr>'+vals.map((_,i)=>'<th>'+signal(i)+(i===vals.length-1?' / Y':'')+'</th>').join('')+'</tr>'+Array.from({length:8},(_,i)=>{let bits=[i>>2,i>>1&1,i&1];return '<tr class="'+(bits.join('')===inputs.join('')?'ok':'')+'">'+calculate(bits).map(n=>'<td>'+n+'</td>').join('')+'</tr>'}).join('')+'</table>':'Add a gate to see the truth table.'
+}
+// Draw signal paths on separate lanes. Each gate can use any previous output.
+function diagram(vals){
+ if(!nodes.length)return ''
+ let height=nodes.length*92+30,paths='',boxes=''
+ const color=v=>v?'#78f2cb':'#6c7d9d'
+ function text(x,y,s,c='#eef3ff'){return '<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="middle">'+s+'</text>'}
+ function path(d,v){return '<path d="'+d+'" stroke="'+color(v)+'" stroke-width="2" fill="none" opacity="'+(v?1:.8)+'"/>'}
+ let links=new Map()
+ nodes.forEach(([g,a,b],i)=>{
+ let y=i*92+58
+ let ports=g==='NOT'?[a]:[a,b]
+ ports.forEach((k,j)=>{
+ let py=y+(ports.length===1?0:j?14:-14),x=18+k*11
+ if(k<3)x=18+k*30
+ else x=87+(k-3)*10
+ let from=k<3?22:(k-3)*92+88
+ paths+=path('M'+x+' '+from+' V'+py+' H201',vals[k])
+ boxes+='<circle cx="'+x+'" cy="'+py+'" r="3" fill="'+color(vals[k])+'"/>'+text(181,py-4,signal(k),color(vals[k]))
+ })
+ let v=vals[i+3],x=87+i*10
+ boxes+='<rect x="201" y="'+(y-23)+'" width="74" height="46" rx="10" fill="#222f4a" stroke="'+color(v)+'"/>'+text(238,y+5,g)
+ paths+=path('M275 '+y+' H321',v)
+ boxes+=text(309,y-6,signal(i+3)+'='+v,color(v))
+ if(i<nodes.length-1)paths+=path('M287 '+y+' v30 H'+x,v)
+ else boxes+=text(313,y+20,'Y',color(v))
+ })
+ for(let k=0;k<3;k++)boxes+=text(18+k*30,16,signal(k),color(vals[k]))
+ return '<svg role="img" aria-label="Logic signal diagram. Mint wires carry one." viewBox="0 0 344 '+height+'" style="max-width:470px;display:block;margin:12px auto;width:100%;font:13px monospace">'+paths+boxes+'</svg>'
+}
+// Bounded interpreter. Parse statements into nested blocks and evaluate only known operators.
+function simulate(src,raw=''){
+ let line=1,budget=2000,trace=[],output=[],vars=new Map(),data=raw.split(/[\s,]+/).filter(Boolean),cursor=0
+ function fail(s){throw Error('Line '+line+' · '+s)}
+ if(src.length>10000)fail('Limit: 10,000 characters.')
+ let lines=src.toUpperCase().replaceAll('<-','←').split('\n').map((s,i)=>({l:i+1,s:s.split('//')[0].trim()})).filter(x=>x.s)
+ let pc=0
+ function block(depth=0){
+ if(depth>25)fail('Too many nested blocks.')
+ let out=[]
+ while(pc<lines.length){
+ let {l,s}=lines[pc],m;line=l
+ if(/^(NEXT|ELSE|ENDIF|ENDWHILE|UNTIL)\b/.test(s))break
+ pc++;let obj={l,s}
+ if((m=s.match(/^FOR\s+([A-Z]\w*)\s*←\s*(.+?)\s+TO\s+(.+?)(?:\s+STEP\s+(.+))?$/))){
+ obj.for=m;obj.body=block(depth+1)
+ if(lines[pc++]?.s.replace(/\s+/g,' ')!=='NEXT '+m[1]){line=l;fail('Expected NEXT '+m[1])}
+ }else if((m=s.match(/^IF\s+(.+)$/))){
+ obj.test=m[1].replace(/\s+THEN$/,'')
+ if(lines[pc]?.s==='THEN')pc++
+ obj.body=block(depth+1);obj.alt=[]
+ if(lines[pc]?.s==='ELSE'){pc++;obj.alt=block(depth+1)}
+ if(lines[pc++]?.s!=='ENDIF'){line=l;fail('Expected ENDIF')}
+ }else if((m=s.match(/^WHILE\s+(.+)$/))){
+ obj.while=m[1].replace(/\s+DO$/,'');obj.body=block(depth+1)
+ if(lines[pc++]?.s!=='ENDWHILE'){line=l;fail('Expected ENDWHILE')}
+ }else if(s==='REPEAT'){
+ obj.body=block(depth+1);obj.until=lines[pc++]?.s.match(/^UNTIL\s+(.+)$/)?.[1]
+ if(!obj.until){line=l;fail('Expected UNTIL condition')}
+ }
+ out.push(obj)
+ }
+ return out
+ }
+ const ops={OR:1,AND:2,'=':3,'<>':3,'>':3,'<':3,'<=':3,'>=':3,'+':4,'-':4,'*':5,DIV:5,MOD:5}
+ function safe(n){if(!Number.isSafeInteger(n))fail('Expected a safe integer.');return n}
+ function index(k,i){let a=vars.get(k);if(!a||typeof a!=='object'||i<a.low||i>a.high)fail('Invalid array index for '+k);return k+'['+i+']'}
+ function expr(s){
+ let tokens=s.match(/<>|>=|<=|[A-Z]\w*|\d+|\S/g)||[],p=0
+ if(tokens.length>120)fail('Expression is too long.')
+ function eat(t){if(tokens[p++]!==t)fail('Expected '+t)}
+ function parse(min=1){
+ let t=tokens[p++],n
+ if(t==='('){n=parse();eat(')')}
+ else if(t==='-')n=-parse(6)
+ else if(t==='NOT')n=Number(!parse(6))
+ else if(t==='TRUE'||t==='FALSE')n=Number(t==='TRUE')
+ else if(t&&/^\d+$/.test(t))n=safe(+t)
+ else if(t==='DIV'||t==='MOD'){eat('(');let x=parse();eat(',');let y=parse();eat(')');if(!y)fail('Division by zero');n=t==='DIV'?Math.trunc(x/y):x%y}
+ else{
+ if(tokens[p]==='['){p++;t=index(t,parse());eat(']')}
+ n=vars.get(t);if(!Number.isInteger(n))fail('Unassigned value or missing expression: '+(t||'?'))
+ }
+ while((ops[tokens[p]]||0)>=min){
+ let op=tokens[p++],r=parse(ops[op]+1)
+ if((op==='DIV'||op==='MOD')&&!r)fail('Division by zero')
+ n=safe(Number(({'+':()=>n+r,'-':()=>n-r,'*':()=>n*r,DIV:()=>Math.trunc(n/r),MOD:()=>n%r,'=':()=>n===r,'<>':()=>n!==r,'<':()=>n<r,'>':()=>n>r,'<=':()=>n<=r,'>=':()=>n>=r,AND:()=>!!n&&!!r,OR:()=>!!n||!!r})[op]()))
+ }
+ return n
+ }
+ let n=parse();if(p!==tokens.length)fail('Unexpected '+tokens[p]);return n
+ }
+ function step(l){line=l;if(--budget<0)fail('Stopped after 2,000 steps. Check loop conditions.')}
+ function set(k,n){
+ let m=k.match(/^([A-Z]\w*)\s*\[(.+)\]$/)
+ if(m)k=index(m[1],expr(m[2]))
+ if(vars.get(k)?.low!==undefined)fail('Use an array index.')
+ vars.set(k,n);trace.push([line,k,n])
+ }
+ function runBlock(list){
+ for(let obj of list){
+ let {s,l}=obj,m;step(l)
+ if(obj.for){
+ let [,k,start,end,inc]=obj.for,hi=expr(end),d=expr(inc||'1')
+ if(!d)fail('STEP cannot be zero')
+ for(let n=expr(start);d>0?n<=hi:n>=hi;n+=d){step(l);set(k,n);runBlock(obj.body)}
+ }else if(obj.test){let v=expr(obj.test);trace.push([l,'IF',Number(!!v)]);runBlock(v?obj.body:obj.alt)}
+ else if(obj.while){while(expr(obj.while)){step(l);runBlock(obj.body);line=l}}
+ else if(obj.until){do{step(l);runBlock(obj.body);line=l}while(!expr(obj.until))}
+ else if(m=s.match(/^DECLARE\s+([A-Z]\w*)\s*:\s*ARRAY\s*\[(-?\d+)\s*:\s*(-?\d+)\]\s*OF\s+INTEGER$/)){
+ let low=safe(+m[2]),high=safe(+m[3]);if(low>high||vars.has(m[1]))fail('Invalid array declaration')
+ vars.set(m[1],{low,high})
+ }else if(m=s.match(/^DECLARE\s+([A-Z]\w*)\s*:\s*INTEGER$/))vars.set(m[1],null)
+ else if(m=s.match(/^INPUT\s+([A-Z]\w*(?:\s*\[.+\])?)$/)){
+ let v=data[cursor++];if(!v||!/^[-+]?\d+$/.test(v))fail('Supply an integer in the input box.');set(m[1],safe(+v))
+ }else if(m=s.match(/^OUTPUT\s+(.+)$/)){let v=expr(m[1]);output.push(v);trace.push([l,'OUTPUT',v])}
+ else if(m=s.match(/^([A-Z]\w*(?:\s*\[.+?\])?)\s*←\s*(.+)$/))set(m[1],expr(m[2]))
+ else fail('Unsupported statement. Try X ← 3 or OUTPUT X.')
+ }
+ }
+ let tree=block();if(pc!==lines.length)fail('Unexpected block ending')
+ runBlock(tree);return {trace,output}
+}
+const examples=[
+['Running total',`Total ← 0
+FOR I ← 1 TO 5
+  Total ← Total + I
+NEXT I
+OUTPUT Total`],
+['Even or odd',`INPUT N
+IF N MOD 2 = 0 THEN
+  OUTPUT 1
+ELSE
+  OUTPUT 0
+ENDIF`,'42'],
+['Countdown',`N ← 5
+WHILE N > 0 DO
+  OUTPUT N
+  N ← N - 1
+ENDWHILE`],
+['Validate input',`REPEAT
+  INPUT Mark
+UNTIL Mark >= 0 AND Mark <= 100
+OUTPUT Mark`,'110, -1, 88'],
+['Array maximum',`DECLARE Scores : ARRAY[1:4] OF INTEGER
+FOR I ← 1 TO 4
+  INPUT Scores[I]
+NEXT I
+Best ← Scores[1]
+FOR I ← 2 TO 4
+  IF Scores[I] > Best THEN
+    Best ← Scores[I]
+  ENDIF
+NEXT I
+OUTPUT Best`,'-9, -5, -20, -8']]
+let result,pos
+function editor(){
+ view(title('Pseudocode studio','Run an integer program, then move through its trace one event at a time.')+`<div class="grid"><article><div class="row"><select id="example" aria-label="Example">${examples.map(([t],i)=>'<option value="'+i+'">'+t+'</option>').join('')}</select>${btn('Load','loadExample()')}</div>
+ <p></p><textarea id="code" aria-label="Program" rows="13" spellcheck="false" maxlength="10000" oninput="draft()"></textarea><label>Integer inputs, separated by spaces or commas<input style="width:100%" id="raw" oninput="draft()"></label><br><div class="row">${btn('Run ▶','execute()','primary')}${btn('Insert ←','insertArrow()')}</div></article>
+ <article><h3>Output</h3><pre id="out" role="status"></pre><div id="steps"></div></article></div>
+ <article><details><summary>Supported syntax and limits</summary><p>Use integers, ← or &lt;-, +, -, *, DIV, MOD, comparisons, AND, OR, NOT and parentheses. A condition uses 1 for true and 0 for false. Use parentheses around comparisons with NOT. DIV truncates toward zero. Use // for comments.</p><p>Supports INPUT, single-expression OUTPUT, IF / ELSE / ENDIF, FOR / TO / STEP / NEXT, WHILE / ENDWHILE, REPEAT / UNTIL and one-dimensional integer arrays. Assigning a scalar can declare it. Loop counters retain their last iteration value.</p><p>Teaching subset only. No strings, real numbers, files or user-defined procedures. Maximum 2,000 steps. Trace events show assignments, IF decisions and output. The editor saves locally. Avoid sensitive information.</p></details></article>`)
+ $('code').value=db.program||examples[0][1];$('raw').value=db.raw||'';execute()
+}
+function draft(){db.program=$('code').value;db.raw=$('raw').value;save();$('steps').innerHTML='';$('out').textContent='Run to update.'}
+function loadExample(){if(!confirm('Replace the current program and inputs with this example?'))return;let [,s,v]=examples[+$('example').value];$('code').value=s;$('raw').value=v||'';draft();execute()}
+function insertArrow(){let c=$('code');c.setRangeText('←',c.selectionStart,c.selectionEnd,'end');draft();c.focus()}
+function execute(){
+ try{result=simulate($('code').value,$('raw').value);$('out').textContent=result.output.join('\n')||'No output.';seek(result.trace.length)}
+ catch(e){$('out').textContent=e.message;$('steps').innerHTML=''}
+}
+function seek(n){
+ let list=result.trace;pos=Math.max(0,Math.min(n,list.length))
+ let state=new Map()
+ for(let [l,k,v] of list.slice(0,pos))if(!['OUTPUT','IF'].includes(k))state.set(k,v)
+ let event=list[pos-1]
+ $('steps').innerHTML='<b>Trace · '+pos+' / '+list.length+'</b><p>'+(event?'Line '+event[0]+' · '+esc(event[1])+' = '+event[2]:'Start')+'</p><div class="row">'+btn('First','seek(0)')+btn('← Back','seek(pos-1)')+btn('Step →','seek(pos+1)')+btn('Last','seek(result.trace.length)')+'</div><pre>'+esc([...state].map(([k,v])=>k+' = '+v).join('\n')||'No variables yet.')+'</pre><details><summary>Full trace</summary><pre>'+esc(list.map(r=>r.join('   ')).join('\n'))+'</pre></details>'
+}
+save();go(db.exam?4:0);setInterval(tick,500)
+</script></body></html>

@@ -1,30 +1,38 @@
-# CambridgePrep
+# CambridgePrep 2.0
 
-[Open the revision studio](https://zk-1x.github.io/CambridgePrep/) · Independent study project for IGCSE 0478 and A Level 9618 learners.
+[Open the study studio](https://zk-1x.github.io/CambridgePrep/)
 
-## Try it in two minutes
+An independent computer science revision app built for IGCSE 0478 and A Level 9618 learners. Everything runs locally in one HTML file. No account, build process, external fonts or analytics.
 
-1. Open **Number systems** and enter 42. Toggle the 128 bit. The result should be 170, or AA in hexadecimal.
-2. In **Logic gates**, choose XOR and turn both inputs on. Find the highlighted truth-table row and explain why Y is 0.
-3. In **Pseudocode**, predict the output before running the example. Change the upper bound to 6 and trace the new total.
-4. Choose a topic in **Practice**. The dashboard records correct answers and attempts on this device.
+## A ten-minute study session
 
-## Running locally
+1. Choose a course. IGCSE shows 12 core topics. A Level includes five extension topics as well.
+2. Read a topic and answer the recall prompts before expanding them.
+3. Try a lab. In Circuit builder, set A=1, B=0 and C=1. Predict the final output of the example, then flip B.
+4. Take a five-minute mini-mock. Retry missed questions from Mistakes.
 
-Download index.html and open it in a modern browser. No packages, accounts or build step are required. Scores use browser local storage. File previews, private windows and different origins may have separate storage. The first dashboard visit reads legacy cpStats when cpV1 is absent.
+## Features
 
-## Scope
+- 17 short lessons and 51 flashcards. Self-rated cards stay out of the default deck once learned.
+- Mixed and topic practice with original questions, numeric variations and explanations.
+- Five-, ten- and twenty-minute multiple-choice mocks. Flag questions and review the last ten results.
+- Unsigned byte conversion, addition, logical shifts and signed interpretation.
+- A combinational logic board with three inputs, six gate types, up to eight gates and a live truth table. Drop a gate or tap it. Each port accepts an input or earlier gate.
+- Bounded pseudocode runner with assignment tracing and five sample programs. Supports integer arithmetic, integer arrays, INPUT, OUTPUT, IF, FOR, WHILE and REPEAT. Use the in-app syntax guide. It does not implement a full exam language or validate every unreachable branch.
+- Daily goals, XP, streaks, achievements and topic scores with CSV export.
 
-- Unsigned 8-bit binary, denary and hexadecimal conversions.
-- AND, OR, XOR, NAND, NOR and NOT with live truth tables.
-- Integer pseudocode interpreter with assignments, DECLARE, OUTPUT of a single expression, nested ascending FOR loops, +, -, *, parentheses and // comments. Assignment can introduce a variable. Use a separate variable for loop control and avoid changing it in the loop. The trace records assignments and iteration values. Limits are 8,000 characters, 120 tokens per expression and 2,000 execution steps.
-- Original generated multiple-choice questions with immediate feedback. These cover selected topics only. The interpreter is a teaching subset, not a full syntax checker. No official exam material or affiliation with Cambridge International.
+## Running and publishing
 
-## Contributing
+Open index.html locally or serve the folder with a static web server. For GitHub Pages, place index.html at the root of the configured publishing branch. Keep the existing LICENSE. README.md and smoke.cjs are documentation and tests. No ZIP file is needed on the site.
 
-Open an issue with steps to reproduce, expected output and actual output. For a pull request, include an example and test it in a browser. Suggestions for accessible controls, new original questions and additional interpreter statements are welcome.
+## Data and limits
 
-## License
+Progress, practice history, the current draft and active mock are stored in this browser, shared between the two course filters. Use a different browser profile per learner. Use one active tab. Clearing site data removes saved progress. CSV is a report, not a backup. Avoid entering personal information. The first run imports v1 topic totals or earlier cpStats on the same origin and browser. No historic study dates are inferred.
 
-MIT. See LICENSE in the repository.
-Run `node smoke.cjs` from the project directory to check logic with a simulated DOM. Check layout separately in a browser.
+The timer uses the device clock. It continues while away and expires on return. Sessions are informal self-study exercises. These are selected topics and original questions, with no official past papers, grade prediction or affiliation with Cambridge International.
+
+## Contribute
+
+Run `node smoke.cjs` with Node 18 or later. For UI changes, also test at a narrow mobile width and with a keyboard. Report issues with the selected course, example input, expected result and actual result. For new questions, contribute original wording, a correct answer, plausible alternatives and an explanation.
+
+MIT license. See LICENSE in this repository.
